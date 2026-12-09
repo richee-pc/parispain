@@ -410,7 +410,7 @@ async function put(col,id,val){
  if(val===null)delete map[id];else map[id]=val;render();
  if(!KEY){$("#sync").textContent="공유 링크로 열어야 저장돼요";return}
  pending++;$("#sync").textContent="저장 중…";
- try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({k:KEY,col,id,val})});const d=await r.json();if(d.error)throw 0;}
+ try{await fetch(API,{method:"POST",mode:"no-cors",body:JSON.stringify({k:KEY,col,id,val})});}
  catch(e){$("#sync").textContent="저장 실패 · 잠시 후 다시 눌러 주세요"}
  finally{pending--;if(!pending)pull()}
 }
