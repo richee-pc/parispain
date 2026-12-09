@@ -36,6 +36,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .sky{position:relative;background:linear-gradient(180deg,light-dark(#bfe3f8,#0e1a2a) 0%,light-dark(#e3f3fc,#16263a) 55%,light-dark(#fff3c0,#2a2a1c) 100%);overflow:hidden;min-height:clamp(380px,46vw,520px);display:flex;flex-direction:column}
 .sky .wrap{position:relative;z-index:2;width:100%;padding:clamp(28px,5vw,60px) max(5vw,16px) 0}
 .sky h1{font-size:clamp(42px,7.4vw,76px);color:light-dark(#16466b,#f3f8fc)}
+.nw{white-space:nowrap}
 .sky p{margin:10px 0 0;font-weight:500;color:light-dark(#3a3f52,#c9cfe0)}
 .dday{position:absolute;right:max(5vw,16px);top:clamp(28px,5vw,60px);background:var(--bg);border-radius:16px;padding:12px 18px;text-align:center;box-shadow:0 2px 0 var(--line);z-index:3}
 .dday b{display:block;font:400 clamp(30px,4.6vw,42px)/1 "Gowun Dodum",serif;color:var(--wine)}
@@ -49,7 +50,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
  <div class="snow"></div>
  <div class="wrap">
   <h1>PariSpain<br>겨울 여행 준비</h1>
-  <p>2027.01.12(화) → 01.28(목) · 16박 17일 · 다은 & 민정</p>
+  <p><span class="nw">2027.01.12(화) → 01.28(목)</span> <span class="nw">· 16박 17일 · 다은 & 민정</span></p>
   <div class="dday" aria-live="polite"><b id="dd">D-34</b><span id="ddl">출발까지</span></div>
  </div>
  <svg class="scene" viewBox="0 0 1200 280" preserveAspectRatio="xMidYMax slice" aria-label="파리, 바르셀로나, 마드리드 스카이라인">
@@ -84,7 +85,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .leg{display:inline-block;margin-top:8px;font-size:13px;background:var(--bg);border-radius:999px;padding:3px 11px;white-space:nowrap}
 .fl{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:22px;font-size:15px;border-top:1px solid light-dark(#efe1a0,#4a4320);padding-top:14px}
 .fl b{color:var(--wine);margin-right:6px}
-@media(max-width:600px){.route .wrap{grid-template-columns:1fr;gap:18px}.route .wrap::before{left:12px;right:auto;top:14px;bottom:70px;width:3px;height:auto;background:repeating-linear-gradient(180deg,var(--wine) 0 10px,transparent 10px 18px)}.stop{padding:0 0 0 40px}.stop::before{top:4px}}
+@media(max-width:600px){.route{padding-block:16px 18px!important}.route .wrap{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.route .wrap::before{top:12px;left:12px;right:12px}.stop{padding:30px 2px 0 0}.stop::before{top:2px;width:20px;height:20px;border-width:4px}.stop h3{font-size:19px}.stop .d{font-size:13.5px}.stop .n,.leg{display:none}.sky{min-height:300px}.scene{height:130px}}
 </style>
 <section class="band route" style="padding-block:28px 30px"><div class="wrap">
  <div class="stop"><h3>파리</h3><div class="d">1/12 – 1/21</div><div class="n">9박 · 샤를드골 18:30 도착</div><span class="leg">✈ 1/21 15:20 → BCN 17:05</span></div>
