@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>PariSpain 여행 준비</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday travel planning, fresh and light like a clear winter morning
+   IDEA a winter city postcard: snowy skyline of Paris, Barcelona, Madrid, then a tidy travel wallet
+   PICTURE skyline in morning light with Eiffel Tower, Sagrada Família spires and Madrid's Metropolis dome, snow falling
+   COLOUR white ground, pale sky blue and butter yellow fields, clear sky-blue ink for actions, sunny yellow highlight
+   TYPE Gowun Dodum display + Noto Sans KR text
+   LAYOUT skyline band full width with title in the sky, route strip on butter yellow, sticky nav, sections in one 1120px column; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1419);--ink:light-dark(#1b2633,#eef3f8);--mute:light-dark(#5a6878,#a7b3c2);--line:light-dark(#e2eaf1,#24303d);--frost:light-dark(#eaf6fd,#132130);--butter:light-dark(#fff5c4,#2e2a14);--wine:light-dark(#1f72a8,#7cc6f2);--deep:light-dark(#6f9fc4,#2a4560);--gold:#f2c230;--ok:light-dark(#2b8a63,#5cd09c);--da:light-dark(#2f6fc0,#86b6ff);--mj:light-dark(#d0567f,#ff94b8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Gowun Dodum","Noto Sans KR",sans-serif;font-weight:400;line-height:1.15;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:8px}
+a{color:inherit}
+.band{padding:clamp(34px,5vw,68px) max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+.sub{color:var(--mute);margin:0 0 26px;max-width:62ch}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.sky{position:relative;background:linear-gradient(180deg,light-dark(#bfe3f8,#0e1a2a) 0%,light-dark(#e3f3fc,#16263a) 55%,light-dark(#fff3c0,#2a2a1c) 100%);overflow:hidden;min-height:clamp(380px,46vw,520px);display:flex;flex-direction:column}
+.sky .wrap{position:relative;z-index:2;width:100%;padding:clamp(28px,5vw,60px) max(5vw,16px) 0}
+.sky h1{font-size:clamp(42px,7.4vw,76px);color:light-dark(#16466b,#f3f8fc)}
+.sky p{margin:10px 0 0;font-weight:500;color:light-dark(#3a3f52,#c9cfe0)}
+.dday{position:absolute;right:max(5vw,16px);top:clamp(28px,5vw,60px);background:var(--bg);border-radius:16px;padding:12px 18px;text-align:center;box-shadow:0 2px 0 var(--line);z-index:3}
+.dday b{display:block;font:400 clamp(30px,4.6vw,42px)/1 "Gowun Dodum",serif;color:var(--wine)}
+.dday span{font-size:13px;color:var(--mute)}
+.scene{position:absolute;inset:auto 0 0 0;height:clamp(190px,24vw,280px);width:100%;z-index:1}
+.snow{position:absolute;inset:0;z-index:2;pointer-events:none;background-image:radial-gradient(2.5px 2.5px at 20px 30px,#fff 60%,transparent),radial-gradient(2px 2px at 90px 120px,#fff 60%,transparent),radial-gradient(3px 3px at 160px 60px,#fff 60%,transparent),radial-gradient(2px 2px at 230px 170px,#fff 60%,transparent),radial-gradient(2.5px 2.5px at 300px 90px,#fff 60%,transparent);background-size:320px 220px;opacity:.85;animation:fall 14s linear infinite}
+@keyframes fall{to{background-position:40px 220px,-30px 220px,20px 220px,-20px 220px,30px 220px}}
+@media(max-width:600px){.dday{position:static;display:inline-block;margin-top:16px}}
+</style>
+<header class="sky">
+ <div class="snow"></div>
+ <div class="wrap">
+  <h1>PariSpain<br>겨울 여행 준비</h1>
+  <p>2027.01.12(화) → 01.28(목) · 16박 17일 · 다은 & 민정</p>
+  <div class="dday" aria-live="polite"><b id="dd">D-34</b><span id="ddl">출발까지</span></div>
+ </div>
+ <svg class="scene" viewBox="0 0 1200 280" preserveAspectRatio="xMidYMax slice" aria-label="파리, 바르셀로나, 마드리드 스카이라인">
+  <defs><pattern id="win" width="14" height="18" patternUnits="userSpaceOnUse"><rect x="4" y="5" width="5" height="7" fill="#e2b15a" opacity=".85"/></pattern></defs>
+  <g style="fill:light-dark(#b8d8ee,#1f3246)">
+   <rect x="0" y="190" width="1200" height="90"/><rect x="60" y="160" width="70" height="120"/><rect x="300" y="150" width="90" height="130"/><rect x="430" y="170" width="80" height="110"/><rect x="720" y="160" width="100" height="120"/><rect x="860" y="175" width="60" height="105"/><rect x="1080" y="150" width="90" height="130"/>
+  </g>
+  <g style="fill:var(--deep)">
+   <path d="M200 18 L206 70 L214 128 L232 186 L256 280 L228 280 Q200 226 172 280 L144 280 L168 186 L186 128 L194 70 Z"/>
+   <rect x="0" y="222" width="150" height="58"/><path d="M0 222 L10 204 L140 204 L150 222 Z"/>
+   <rect x="250" y="214" width="160" height="66"/><path d="M250 214 L262 196 L398 196 L410 214 Z"/>
+   <rect x="540" y="160" width="140" height="120"/>
+   <path d="M548 280 L548 104 Q559 62 570 104 L570 280 Z"/><path d="M578 280 L578 84 Q589 38 600 84 L600 280 Z"/><path d="M618 280 L618 84 Q629 38 640 84 L640 280 Z"/><path d="M648 280 L648 104 Q659 62 670 104 L670 280 Z"/><path d="M603 280 L603 52 Q609 6 615 52 L615 280 Z"/>
+   <rect x="690" y="226" width="200" height="54"/>
+   <rect x="930" y="150" width="110" height="130"/><path d="M944 150 Q985 66 1026 150 Z"/><rect x="983" y="60" width="4" height="34"/><path d="M976 70 L994 64 L992 74 Z"/>
+   <rect x="1040" y="210" width="160" height="70"/><path d="M1040 210 L1050 194 L1190 194 L1200 210 Z"/>
+  </g>
+  <g fill="url(#win)"><rect x="0" y="226" width="150" height="40"/><rect x="250" y="218" width="160" height="50"/><rect x="545" y="168" width="130" height="80"/><rect x="690" y="232" width="200" height="40"/><rect x="934" y="158" width="102" height="100"/><rect x="1040" y="216" width="160" height="50"/></g>
+  <g fill="#fff" opacity=".9"><path d="M0 222 L10 204 L140 204 L150 222 L150 214 L140 200 L10 200 L0 214Z"/><path d="M944 150 Q985 66 1026 150 Q985 74 944 146Z"/><path d="M1040 210 L1050 194 L1190 194 L1200 210 L1200 204 L1190 190 L1050 190 L1040 204Z"/></g>
+ </svg>
+</header>
+
+<style>
+.route{background:var(--butter);color:var(--ink)}
+.route .wrap{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,4fr) minmax(0,3fr);position:relative;padding-top:6px}
+.route .wrap::before{content:"";position:absolute;left:12px;right:12px;top:18px;height:3px;background:repeating-linear-gradient(90deg,var(--wine) 0 10px,transparent 10px 18px);opacity:.6}
+.stop{position:relative;padding:40px 14px 0 0}
+.stop::before{content:"";position:absolute;left:2px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--bg);border:5px solid var(--wine)}
+.stop h3{font-size:clamp(26px,3.2vw,34px);color:light-dark(#16466b,#f3f8fc)}
+.stop .d{font-weight:700;white-space:nowrap;color:var(--wine)}
+.stop .n{font-size:14px;color:var(--mute)}
+.leg{display:inline-block;margin-top:8px;font-size:13px;background:var(--bg);border-radius:999px;padding:3px 11px;white-space:nowrap}
+.fl{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:22px;font-size:15px;border-top:1px solid light-dark(#efe1a0,#4a4320);padding-top:14px}
+.fl b{color:var(--wine);margin-right:6px}
+@media(max-width:600px){.route .wrap{grid-template-columns:1fr;gap:18px}.route .wrap::before{left:12px;right:auto;top:14px;bottom:70px;width:3px;height:auto;background:repeating-linear-gradient(180deg,var(--wine) 0 10px,transparent 10px 18px)}.stop{padding:0 0 0 40px}.stop::before{top:4px}}
+</style>
+<section class="band route" style="padding-block:28px 30px"><div class="wrap">
+ <div class="stop"><h3>파리</h3><div class="d">1/12 – 1/21</div><div class="n">9박 · 샤를드골 18:30 도착</div><span class="leg">✈ 1/21 15:20 → BCN 17:05</span></div>
+ <div class="stop"><h3>바르셀로나</h3><div class="d">1/21 – 1/25</div><div class="n">4박</div><span class="leg">🚄 1/25 → 마드리드</span></div>
+ <div class="stop"><h3>마드리드</h3><div class="d">1/25 – 1/28</div><div class="n">3박 · 21:25 출국</div></div>
+ <div class="fl" style="grid-column:1/-1"><span><b>IN</b>파리 샤를드골 1/12(화) 18:30</span><span><b>OUT</b>마드리드 바라하스 1/28(목) 21:25</span></div>
+</div></section>
+
+<style>
+nav.tabs{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:2px;overflow-x:auto;padding:8px max(5vw,16px);max-width:none}
+nav.tabs a{flex:none;text-decoration:none;font-weight:500;padding:8px 14px;border-radius:999px}
+nav.tabs a:hover{background:var(--frost)}
+#sync{flex:none;margin-left:auto;align-self:center;font-size:13px;color:var(--mute);white-space:nowrap;padding-left:12px}
+</style>
+<nav class="tabs"><div class="wrap"><a href="#plan">일정</a><a href="#check">체크리스트</a><a href="#drive">서류함</a><a href="#guide">준비 가이드</a><a href="#links">추천 링크</a><a href="#memo">메모</a><span id="sync">연결 중…</span></div></nav>
+
+<style>
+.sched{border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:9em minmax(0,1fr);gap:22px;padding:20px 0;border-bottom:1px solid var(--line)}
+.row time{font:400 23px/1.2 "Gowun Dodum",serif;white-space:nowrap}
+.row time small{display:block;font:500 13px "Noto Sans KR";color:var(--mute);margin-top:4px}
+.row h3{font-size:20px;margin-bottom:6px}
+.row p{margin:0;max-width:68ch}
+.row ul{margin:8px 0 0;padding-left:20px;color:var(--mute)}
+.tag{display:inline-block;font:700 12.5px "Noto Sans KR";border-radius:6px;padding:1px 8px;margin-right:6px;vertical-align:2px;color:#fff;background:var(--wine)}
+.tag.bcn{background:#d9861a}.tag.mad{background:#2f9b78}.tag.gen{background:#7a8899}
+@media(max-width:600px){.row{grid-template-columns:1fr;gap:6px}}
+</style>
+<section class="band" id="plan"><div class="wrap">
+ <h2>일정과 이동 타이밍</h2>
+ <p class="sub">이동하는 날 4일이 가장 빡빡해요. 그날그날 미리 정해 둘 것을 함께 적었어요.</p>
+ <div class="sched">
+  <div class="row"><time>1/12 화<small>18:30 도착</small></time><div><h3><span class="tag">파리</span>샤를드골 입국</h3><p>EES(유럽 출입국 시스템)에 처음 등록하느라 지문과 얼굴 사진을 찍어 입국 줄이 길어질 수 있어요. 숙소 도착은 21시쯤으로 잡아 두세요.</p><ul><li>시내 이동: RER B + 공항 티켓 €14(앱 또는 Navigo Easy) 또는 정액 택시</li><li>첫날 저녁은 숙소 근처에서 가볍게</li></ul></div></div>
+  <div class="row"><time>1/13–1/20<small>파리 8일</small></time><div><h3><span class="tag">파리</span>시내 여행</h3><p>루브르는 화요일, 오르세와 베르사유는 월요일에 쉬어요. 1/18(월)·1/19(화)에는 이 세 곳을 넣지 마세요.</p><ul><li>겨울 세일(soldes) 기간과 겹쳐요(1/6~2/2 예상)</li></ul></div></div>
+  <div class="row"><time>1/21 목<small>15:20 출발</small></time><div><h3><span class="tag">파리</span>→ <span class="tag bcn">바르셀로나</span>항공</h3><p>솅겐 국가 안에서 타는 비행기라 출입국 심사는 없지만 여권은 꼭 챙기세요. 시내에서 11:30쯤 나서면 여유 있어요.</p><ul><li>17:05 도착 → Aerobús 또는 R2N 열차로 시내</li></ul></div></div>
+  <div class="row"><time>1/22–1/24<small>바르셀로나 3일</small></time><div><h3><span class="tag bcn">바르셀로나</span>가우디 투어</h3><p>사그라다 파밀리아, 구엘 공원, 카사 바트요는 모두 시간 지정 예약제예요.</p></div></div>
+  <div class="row"><time>1/25 월<small>고속열차</small></time><div><h3><span class="tag bcn">바르셀로나</span>→ <span class="tag mad">마드리드</span>기차</h3><p>Sants역에서 약 2시간 30분 걸려요. 타기 전에 짐 X-ray 검사가 있으니 30분 전에는 역에 도착하세요.</p><ul><li>도착역(Atocha 또는 Chamartín)을 표에서 확인</li></ul></div></div>
+  <div class="row"><time>1/26–1/27<small>마드리드 2일</small></time><div><h3><span class="tag mad">마드리드</span>시내 · 근교</h3><p>프라도, 왕궁, 레티로 공원을 둘러보거나 톨레도·세고비아로 당일치기를 다녀올 수 있어요. 레이나 소피아는 화요일 휴관이에요.</p></div></div>
+  <div class="row"><time>1/28 목<small>21:25 출국</small></time><div><h3><span class="tag mad">마드리드</span>바라하스 출국</h3><p>마지막으로 EU를 떠나는 공항이라 프랑스·스페인 택스리펀을 모두 여기서 승인받아요. 18:20까지는 공항에 도착하세요.</p></div></div>
+ </div>
+</div></section>
+
+<style>
+#check{background:var(--frost)}
+.who-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--bg);border-radius:14px;padding:12px 16px;margin-bottom:20px}
+.who-bar .lbl{font-weight:700}
+.pick{min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700}
+.pick[data-p=daeun][aria-pressed=true]{background:var(--da);border-color:var(--da);color:#fff}
+.pick[data-p=minjeong][aria-pressed=true]{background:var(--mj);border-color:var(--mj);color:#fff}
+.who-bar small{color:var(--mute);flex-basis:100%}
+.progs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-bottom:24px}
+.pg{background:var(--bg);border-radius:14px;padding:12px 16px}
+.pg div{display:flex;justify-content:space-between;font-weight:700}
+.pg .bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:8px}
+.pg .bar i{display:block;height:100%;width:0;transition:width .4s}
+.groups{display:grid;gap:18px}
+.grp{background:var(--bg);border-radius:16px;padding:18px 20px 8px}
+.grp h3{font-size:21px}
+.grp>small{color:var(--mute);font-size:13.5px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;padding:13px 0;border-top:1px solid var(--line);align-items:center}
+.grp>small+.it{margin-top:10px}
+.it .t{font-weight:500}
+.it .x{display:block;font-size:14px;color:var(--mute)}
+.it .x a{color:var(--wine);font-weight:500;white-space:nowrap}
+.it.all .t{color:var(--mute);text-decoration:line-through}
+.tg{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{min-height:40px;min-width:76px;padding:0 12px;border-radius:999px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700;font-size:14.5px;white-space:nowrap}
+.pill.daeun[aria-pressed=true]{background:var(--da);border-color:var(--da);color:#fff}
+.pill.minjeong[aria-pressed=true]{background:var(--mj);border-color:var(--mj);color:#fff}
+.pill.both[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.rm{border:0;background:none;color:var(--mute);cursor:pointer;font-size:13px;padding:6px;min-height:32px}
+.add{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.add input,.add select{min-height:46px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.add input{flex:1 1 260px}
+.btn{min-height:46px;padding:0 20px;border:0;border-radius:12px;background:var(--wine);color:light-dark(#fff,#0f1419);font-weight:700;cursor:pointer}
+@media(max-width:600px){.it{grid-template-columns:1fr}.tg{justify-content:flex-start}}
+</style>
+<section class="band" id="check"><div class="wrap">
+ <h2>둘이 함께 쓰는 체크리스트</h2>
+ <p class="sub">여권·카드·eSIM처럼 각자 챙길 것은 이름 버튼이 두 개, 숙소 예약처럼 한 명만 하면 되는 것은 ‘완료’ 버튼 하나예요. 누른 기록은 바로 서로의 화면에 보여요.</p>
+ <div class="who-bar"><span class="lbl">나는</span><button type="button" class="pick" data-p="daeun" aria-pressed="false">다은</button><button type="button" class="pick" data-p="minjeong" aria-pressed="false">민정</button><small id="whohint">이름을 고르면 내가 남긴 체크와 메모에 이름이 붙어요. 이 기기에 기억돼요.</small></div>
+ <div class="progs"><div class="pg"><div><span style="color:var(--da)">다은</span><span id="p_da">0/0</span></div><div class="bar"><i id="b_da" style="background:var(--da)"></i></div></div><div class="pg"><div><span style="color:var(--mj)">민정</span><span id="p_mj">0/0</span></div><div class="bar"><i id="b_mj" style="background:var(--mj)"></i></div></div><div class="pg"><div><span style="color:var(--ok)">함께 할 일</span><span id="p_bo">0/0</span></div><div class="bar"><i id="b_bo" style="background:var(--ok)"></i></div></div></div>
+ <div class="groups" id="groups"></div>
+ <form class="add" id="addf"><input id="addt" maxlength="120" placeholder="새 할 일 (예: 플라멩코 공연 예약)" aria-label="새 할 일"><select id="addg" aria-label="시기"></select><select id="adde" aria-label="방식"><option value="1">각자 체크</option><option value="0">한 명만</option></select><button class="btn">추가</button></form>
+</div></section>
+
+<style>
+.drv{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}
+.folders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fd{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;text-decoration:none;font-weight:700;min-height:64px}
+.fd:hover{border-color:var(--wine);background:var(--frost)}
+.fd svg{flex:none}
+.fd.main{grid-column:1/-1;background:var(--butter);border-color:light-dark(#efe1a0,#4a4320)}
+.fd.main:hover{background:light-dark(#ffeea0,#3a3418)}
+.drv ul{margin:0;padding-left:20px}
+@media(max-width:760px){.drv{grid-template-columns:1fr}}
+</style>
+<section class="band" id="drive"><div class="wrap">
+ <h2>구글 드라이브 서류함</h2>
+ <p class="sub">항공권·숙소 바우처·입장권 PDF는 드라이브에 모아 두고, 여기서 바로 열어요. 폴더 정리까지 끝내 두었어요.</p>
+ <div class="drv">
+  <div class="folders" id="folders"></div>
+  <ul>
+   <li>휴대폰 드라이브 앱에서 파일을 길게 눌러 <b>오프라인 사용</b>을 켜 두면 현지에서 데이터가 없어도 열려요.</li>
+   <li>민정 님도 파일을 올리려면 이 폴더를 드라이브에서 <b>민정 님 이메일로 공유</b>해야 해요. 페이지 링크와는 따로예요.</li>
+   <li>여권 사본처럼 민감한 파일은 ‘링크가 있는 모든 사용자’ 공유를 쓰지 마세요.</li>
+   <li>예약번호나 파일 위치는 아래 메모에 드라이브 링크로 붙여 두면 찾기 쉬워요.</li>
+  </ul>
+ </div>
+</div></section>
+
+<style>
+#guide{background:var(--frost)}
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px}
+.g{background:var(--bg);border-radius:16px;padding:20px 22px}
+.g h3{font-size:21px;margin-bottom:10px;color:var(--wine)}
+.g ul{margin:0;padding-left:18px}.g li{margin-bottom:8px}
+.g li b{white-space:nowrap}
+.go{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.go a{font-size:13.5px;font-weight:500;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.go a:hover{border-color:var(--wine);color:var(--wine)}
+.wx{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:10px}
+.wx td{padding:7px 2px;border-bottom:1px solid var(--line)}
+.wx td:last-child{text-align:right;white-space:nowrap;font-weight:700}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+</style>
+<section class="band" id="guide"><div class="wrap">
+ <h2>출발 전 알아둘 것</h2>
+ <p class="sub">2026년 12월 기준으로 확인했어요. 요금은 바뀔 수 있으니 예약하기 전에 공식 사이트에서 한 번 더 보세요.</p>
+ <div class="guide">
+  <div class="g"><h3>입국 서류</h3><ul>
+   <li>한국 여권은 솅겐 지역에 비자 없이 90일 머물 수 있어요. 여권은 <b>EU를 떠나는 날 + 3개월</b> 넘게 남아 있고, 발급된 지 10년이 안 돼야 해요.</li>
+   <li><b>EES</b>는 2026년 4월부터 전면 시행 중이에요. 처음 입국할 때 지문과 얼굴을 등록하고, 여권에 도장은 찍지 않아요.</li>
+   <li><b>ETIAS</b>는 아직 시행 전이고 시작일도 정해지지 않았어요. 돈을 받는 사칭 사이트를 조심하세요.</li>
+  </ul><div class="go"><a href="https://travel-europe.europa.eu/ees_en">EES 공식 안내</a><a href="https://travel-europe.europa.eu/etias_en">ETIAS 공식 안내</a></div></div>
+  <div class="g"><h3>예약이 필요한 곳</h3><ul>
+   <li>루브르는 시간 지정 예약이에요. EU 밖 방문객 요금은 <b>€32</b>(2026.1.14 인상)이에요.</li>
+   <li>베르사유와 생트샤펠도 EU 밖 방문객 요금이 더 비싸요.</li>
+   <li>사그라다 파밀리아는 온라인으로만 팔고, 표에 이름이 들어가며 환불이 안 돼요(€26~40). 약 2달 전에 예약이 열려요.</li>
+   <li>뮤지엄 패스가 있어도 루브르 등은 따로 시간 예약을 해야 해요.</li>
+  </ul><div class="go"><a href="https://www.louvre.fr/en">루브르</a><a href="https://sagradafamilia.org/en/">사그라다 파밀리아</a><a href="https://www.parismuseumpass.fr">뮤지엄 패스</a></div></div>
+  <div class="g"><h3>교통</h3><ul>
+   <li>파리 공항 ↔ 시내 RER B는 공항 티켓 <b>€14</b>이에요. 종이표가 없어요.</li>
+   <li>파리 메트로·RER 1회권 <b>€2.55</b>, 버스·트램 €2.05.</li>
+   <li>바르셀로나–마드리드 고속열차는 AVE·Avlo, iryo, Ouigo가 다녀요. 일찍 살수록 싸요.</li>
+   <li>바르셀로나는 T-casual(10회권), 마드리드도 10회권이 편해요.</li>
+  </ul><div class="go"><a href="https://www.iledefrance-mobilites.fr/en">파리 교통(IDFM)</a><a href="https://www.renfe.com">Renfe</a><a href="https://iryo.eu">iryo</a><a href="https://www.ouigo.com">Ouigo</a></div></div>
+  <div class="g"><h3>돈과 결제</h3><ul>
+   <li>트래블 체크카드와 신용카드를 2장 이상 따로 보관하세요. 카드를 대기만 하면 되는 비접촉 결제가 거의 어디서나 돼요.</li>
+   <li>현금은 1인 €100~200이면 충분해요. 카드 결제 때는 원화 말고 <b>EUR</b>로 하세요.</li>
+   <li>숙박세는 1인 1박마다 붙어요. 바르셀로나 호텔은 1인 1박 약 <b>€7.5~12</b>이에요.</li>
+   <li>택스리펀은 프랑스의 경우 한 매장에서 하루 €100 넘게 사면 받을 수 있어요. 승인은 마드리드 공항에서 받아요.</li>
+  </ul></div>
+  <div class="g"><h3>날씨와 짐</h3>
+   <table class="wx"><tbody><tr><td>파리 · 비 자주</td><td>3~8°C</td></tr><tr><td>바르셀로나</td><td>6~14°C</td></tr><tr><td>마드리드 · 아침 영하</td><td>1~11°C</td></tr></tbody></table>
+   <ul><li>방수 코트, 히트텍, 목도리·장갑, 방수 운동화, 접이식 우산을 챙기세요.</li><li>전압은 230V라 한국 플러그를 그대로 써요. 보조배터리는 기내에만 들고 탈 수 있어요.</li></ul></div>
+  <div class="g"><h3>통신과 안전</h3><ul>
+   <li>유럽 eSIM이나 로밍으로 프랑스와 스페인 둘 다 되는지 확인하세요.</li>
+   <li>소매치기는 파리 메트로와 에펠탑 주변, 람블라스 거리, 솔 광장에서 특히 조심하세요.</li>
+   <li>긴급 전화는 <b>112</b>, 외교부 영사콜센터는 <b>+82-2-3210-0404</b>예요.</li>
+  </ul><div class="go"><a href="https://www.0404.go.kr">해외안전여행</a><a href="https://www.ratp.fr/en">RATP 운행·파업 정보</a></div></div>
+ </div>
+ <p class="note">기온은 평년 대략값이에요. 숙박세와 입장료는 2026년 발표 기준이에요.</p>
+</div></section>
+
+<style>
+.cities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.city{border-top:4px solid var(--wine);padding-top:12px}
+.city:nth-child(2){border-color:#d9861a}.city:nth-child(3){border-color:#2f9b78}
+.city h3{font-size:22px;margin-bottom:8px}
+.city a{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.city a span{color:var(--mute);font-size:14px;text-align:right}
+.city a:hover b{color:var(--wine)}
+@media(max-width:760px){.cities{grid-template-columns:1fr}}
+</style>
+<section class="band" id="links"><div class="wrap">
+ <h2>추천 링크</h2>
+ <p class="sub">모두 공식 사이트예요. 표를 살 때는 리셀러보다 공식 사이트가 가격과 환불 규정이 분명해요.</p>
+ <div class="cities">
+  <div class="city"><h3>파리</h3>
+   <a href="https://www.louvre.fr/en"><b>루브르 박물관</b><span>예약 · 화 휴관</span></a>
+   <a href="https://www.musee-orsay.fr/en"><b>오르세 미술관</b><span>월 휴관</span></a>
+   <a href="https://en.chateauversailles.fr"><b>베르사유 궁전</b><span>월 휴관</span></a>
+   <a href="https://www.toureiffel.paris/en"><b>에펠탑</b><span>시간 예약</span></a>
+   <a href="https://parisjetaime.com/eng/"><b>파리 관광청</b><span>행사 · 전시</span></a></div>
+  <div class="city"><h3>바르셀로나</h3>
+   <a href="https://sagradafamilia.org/en/"><b>사그라다 파밀리아</b><span>지금 예약</span></a>
+   <a href="https://parkguell.barcelona/en"><b>구엘 공원</b><span>시간 지정</span></a>
+   <a href="https://www.casabatllo.es/en/"><b>카사 바트요</b><span>야간 관람</span></a>
+   <a href="https://www.aerobusbcn.com/en"><b>Aerobús 공항버스</b><span>1/21 이동</span></a>
+   <a href="https://www.tmb.cat/en/home"><b>TMB 지하철·버스</b><span>T-casual</span></a></div>
+  <div class="city"><h3>마드리드</h3>
+   <a href="https://www.museodelprado.es/en"><b>프라도 미술관</b><span>무료 시간대</span></a>
+   <a href="https://www.patrimonionacional.es/en"><b>마드리드 왕궁</b><span>시간 지정</span></a>
+   <a href="https://www.museoreinasofia.es/en"><b>레이나 소피아</b><span>게르니카 · 화 휴관</span></a>
+   <a href="https://www.metromadrid.es/en"><b>마드리드 메트로</b><span>공항 노선</span></a>
+   <a href="https://www.esmadrid.com/en"><b>마드리드 관광청</b><span>근교 · 행사</span></a></div>
+ </div>
+</div></section>
+
+<style>
+#memo{background:var(--frost)}
+.mgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px;align-items:start}
+.comp{background:var(--bg);border-radius:16px;padding:18px}
+.comp textarea,.comp input{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.comp textarea{min-height:130px;resize:vertical}
+.comp input{margin-top:8px;min-height:46px}
+.comp .r{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.comp select{flex:1;min-height:46px;padding:0 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--wine);color:light-dark(#fff,#0f1419);border-color:var(--wine)}
+.memo{background:var(--bg);border-radius:14px;padding:14px 16px;margin-bottom:10px;border-left:4px solid var(--line)}
+.memo.daeun{border-left-color:var(--da)}.memo.minjeong{border-left-color:var(--mj)}
+.memo p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.memo .lk{display:inline-block;font-size:14px;color:var(--wine);font-weight:500;overflow-wrap:anywhere}
+.memo .m{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--mute);margin-top:4px}
+.memo .m .rm{margin-left:auto}
+.empty{color:var(--mute);padding:20px 0}
+@media(max-width:760px){.mgrid{grid-template-columns:1fr}}
+</style>
+<section class="band" id="memo"><div class="wrap">
+ <h2>메모 보드</h2>
+ <p class="sub">맛집, 예약번호, 가고 싶은 곳, 정산할 돈까지 둘이 같이 적어요. 드라이브 파일 링크를 붙이면 바로 열 수 있어요.</p>
+ <div class="mgrid">
+  <form class="comp" id="memof"><textarea id="memot" maxlength="2000" placeholder="예: 1/14 오르세 10:30 예약 완료!" aria-label="메모 내용"></textarea><input id="memol" type="url" placeholder="링크 (선택) https://…" aria-label="링크">
+   <div class="r"><select id="memog" aria-label="태그"></select><button class="btn" id="memob">메모 남기기</button></div></form>
+  <div><div class="chips" id="chips"></div><div id="mlist"><p class="empty">메모를 불러오는 중…</p></div></div>
+ </div>
+</div></section>
+
+<footer class="band" style="padding-block:26px;font-size:13.5px;background:var(--butter)"><div class="wrap">체크와 메모는 PariSpain 체크·메모 데이터 시트에 저장돼요. 이 링크는 둘만 가지고 있어 주세요. Bon voyage · ¡Buen viaje!</div></footer>
+
+<script>
+{
+const P={daeun:"다은",minjeong:"민정"};
+const GR=[["now","지금 바로 · 12월 중순까지","빨리 매진되거나 가격이 오르는 것"],["dec","12월 말까지","예약과 결제 마무리"],["week","출발 1주 전","돈 · 통신 · 서류"],["eve","출발 전날","짐 싸기와 최종 확인"],["local","여행 중","이동하는 날 챙길 것"]];
+const ITEMS=[
+["passport","now",1,"여권 유효기간 확인","2027.4.28 이후 만료 · 발급 10년 이내",""],
+["sagrada","now",0,"사그라다 파밀리아 예약","1/22~24 시간 지정, 두 사람 이름 입력","https://sagradafamilia.org/en/"],
+["louvre","now",0,"루브르 시간 예약","화요일(1/12·19) 휴관","https://www.louvre.fr/en"],
+["versailles","now",0,"베르사유 예약","월요일 휴관","https://en.chateauversailles.fr"],
+["train","now",0,"1/25 마드리드행 기차표","Renfe · iryo · Ouigo 비교","https://www.renfe.com"],
+["bags","now",0,"1/21 항공 위탁 수하물 추가","저가항공이면 미리 사는 게 싸요",""],
+["hotels","now",0,"숙소 3곳 예약 재확인","도시세 결제 방식, 체크인 시간",""],
+["gaudi","dec",0,"구엘 공원 · 카사 바트요 예약","시간 지정권","https://parkguell.barcelona/en"],
+["prado","dec",0,"프라도 · 왕궁 예약","1/26~27","https://www.museodelprado.es/en"],
+["pass","dec",0,"파리 뮤지엄 패스 살지 결정","갈 곳 입장료 합계와 비교","https://www.parismuseumpass.fr"],
+["ins","dec",1,"여행자 보험 가입","휴대품 도난 보장 포함",""],
+["upload","dec",1,"드라이브 서류함에 사본 올리기","여권 · 보험증서 · 예약 확인서","#drive"],
+["card","week",1,"트래블카드 충전 · 해외결제 켜기","카드 2장 이상, 따로 보관",""],
+["cash","week",1,"유로 현금 소액 환전","1인 €100~200",""],
+["esim","week",1,"유럽 eSIM · 로밍 준비","프랑스 · 스페인 17일",""],
+["apps","week",1,"앱 설치 · 오프라인 지도","IDFM, Renfe, Uber, 번역기, 드라이브 오프라인",""],
+["pack","eve",1,"방한 의류 · 방수 신발","비 오는 파리, 아침 영하 마드리드",""],
+["power","eve",1,"보조배터리 기내 가방에","충전기, 멀티탭",""],
+["checkin","eve",0,"온라인 체크인 · 좌석 지정","출발 24~48시간 전",""],
+["cdg","local",1,"1/12 공항 티켓 €14 앱 구매","종이표 없음","https://www.iledefrance-mobilites.fr/en"],
+["out21","local",0,"1/21 11:30쯤 파리 숙소 출발","CDG 15:20 출발",""],
+["refund","local",1,"1/28 택스리펀 승인","마드리드 공항, 18:20까지 도착",""]
+].map(a=>({id:a[0],g:a[1],e:a[2],t:a[3],d:a[4],u:a[5]}));
+const TAGS=["공통","파리","바르셀로나","마드리드","예약","예산","짐"];
+const FOLD=[["PariSpain 2027 여행 서류","1c3EQfnRD2fJql3Z65WqXFGuxXOR2M_I5",1],["항공 · 기차","1lJGBjlpD4pLxNoexvMl4y9irszT4mQFd"],["숙소","1-o7s8BO_kmESZO28NFIrkv10E_vxnex_"],["입장권 · 투어","1I0ZZOP0bB9PxbCYlS_P5pe2mpuGRZBLe"],["보험 · 여권 사본","1RlLyysWdpEj5Y2tRWUL61yusJqmFDC6V"]];
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safe=u=>/^https:\/\//.test(u||"")?u:"";
+let db=null,local=false,me="";
+let checks={},custom={},memos={},filter="전체",editing=null;
+try{me=localStorage.getItem("ps_me")||""}catch(e){}
+
+{const t=new Date(),a=new Date(t.getFullYear(),t.getMonth(),t.getDate()),dep=new Date(2027,0,12),end=new Date(2027,0,28),n=Math.round((dep-a)/864e5);
+ if(n>0){$("#dd").textContent="D-"+n}else if(a<=end){$("#dd").textContent=(1-n)+"일째";$("#ddl").textContent="여행 중"}else{$("#dd").textContent="완료";$("#ddl").textContent="다녀왔어요"}}
+
+const ico=`<svg width="26" height="22" viewBox="0 0 26 22" aria-hidden="true"><path d="M1 4a2 2 0 0 1 2-2h7l2 3h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="currentColor" opacity=".85"/></svg>`;
+$("#folders").innerHTML=FOLD.map(f=>`<a class="fd${f[2]?" main":""}" href="https://drive.google.com/drive/folders/${f[1]}">${ico}<span>${f[0]}</span></a>`).join("");
+$("#addg").innerHTML=GR.map(g=>`<option value="${g[0]}">${g[1]}</option>`).join("");
+$("#memog").innerHTML=TAGS.map(t=>`<option>${t}</option>`).join("");
+
+const when=ms=>{const d=new Date(ms);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`};
+const on=k=>!!(checks[k]&&checks[k].done);
+
+function render(){
+ document.querySelectorAll(".pick").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.p===me)));
+ $("#whohint").textContent=me?`${P[me]} 님으로 기록하고 있어요. 이 기기에 기억돼요.`:"먼저 이름을 골라 주세요. 그래야 체크와 메모에 이름이 붙어요.";
+ const all=ITEMS.concat(Object.entries(custom).map(([id,c])=>({id:"c_"+id,cid:id,g:c.g,e:c.e?1:0,t:c.text,d:`${P[c.by]||"누군가"} 추가`,u:""})));
+ let da=0,mj=0,ea=0,bo=0,bt=0;
+ $("#groups").innerHTML=GR.map(g=>{
+  const its=all.filter(i=>i.g===g[0]);if(!its.length)return"";
+  return `<div class="grp"><h3>${g[1]}</h3><small>${g[2]}</small>`+its.map(i=>{
+   let pills,full;
+   if(i.e){ea++;const a=on(i.id+"~daeun"),b=on(i.id+"~minjeong");if(a)da++;if(b)mj++;full=a&&b;
+    pills=["daeun","minjeong"].map(p=>`<button type="button" class="pill ${p}" data-k="${esc(i.id)}~${p}" aria-pressed="${on(i.id+"~"+p)}">${on(i.id+"~"+p)?"✓ ":""}${P[p]}</button>`).join("")}
+   else{bt++;const c=checks[i.id+"~both"];full=on(i.id+"~both");if(full)bo++;
+    pills=`<button type="button" class="pill both" data-k="${esc(i.id)}~both" aria-pressed="${full}">${full?`✓ ${esc(P[c.by]||"")} 완료`:"완료"}</button>`}
+   const link=safe(i.u)?` · <a href="${esc(i.u)}">바로가기 ↗</a>`:i.u==="#drive"?` · <a href="#drive">서류함 ↓</a>`:"";
+   return `<div class="it${full?" all":""}"><div><span class="t">${esc(i.t)}</span><span class="x">${esc(i.d)}${link}</span></div><div class="tg">${pills}${i.cid?`<button type="button" class="rm" data-rmc="${esc(i.cid)}" aria-label="항목 삭제">삭제</button>`:""}</div></div>`}).join("")+`</div>`}).join("");
+ const set=(k,n,t)=>{$("#p_"+k).textContent=`${n}/${t}`;$("#b_"+k).style.width=(t?n/t*100:0)+"%"};
+ set("da",da,ea);set("mj",mj,ea);set("bo",bo,bt);
+ $("#chips").innerHTML=["전체"].concat(TAGS).map(t=>`<button type="button" class="chip" data-f="${t}" aria-pressed="${t===filter}">${t}</button>`).join("");
+ const list=Object.entries(memos).filter(([k,m])=>filter==="전체"||m.tag===filter).sort((a,b)=>b[1].at-a[1].at);
+ $("#mlist").innerHTML=list.length?list.map(([k,m])=>{const u=safe(m.link);const cls=m.tag==="바르셀로나"?" bcn":m.tag==="마드리드"?" mad":m.tag==="파리"?"":" gen";
+  return `<div class="memo ${P[m.by]?esc(m.by):""}"><span class="tag${cls}">${esc(m.tag)}</span><p>${esc(m.text)}</p>${u?`<a class="lk" href="${esc(u)}">${/drive\.google|docs\.google/.test(u)?"드라이브에서 열기 ↗":"링크 열기 ↗"}</a>`:""}<div class="m"><span>${esc(P[m.by]||"누군가")} · ${when(m.at)}${m.ed?" · 수정됨":""}</span><button type="button" class="rm" data-ed="${esc(k)}">수정</button><button type="button" class="rm" data-rmm="${esc(k)}">삭제</button></div></div>`}).join(""):`<p class="empty">아직 메모가 없어요. 첫 메모를 남겨 보세요.</p>`;
+}
+
+const API="__API_URL__";
+let KEY="";
+{const m=location.hash.match(/k=([A-Za-z0-9_-]+)/);try{if(m){KEY=m[1];localStorage.setItem("ps_key",KEY)}else KEY=localStorage.getItem("ps_key")||""}catch(e){if(m)KEY=m[1]}}
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+let pending=0;
+async function pull(){
+ if(!KEY){$("#sync").textContent="공유 링크로 열어 주세요";return}
+ if(pending)return;
+ try{const r=await fetch(API+"?k="+encodeURIComponent(KEY),{cache:"no-store"});const d=await r.json();
+  if(d.error){$("#sync").textContent=d.error==="key"?"공유 링크가 올바르지 않아요":"불러오기 실패";return}
+  if(pending)return;
+  checks=d.checks||{};custom=d.items||{};memos=d.memos||{};render();
+  const t=new Date();$("#sync").textContent=`● 공유 중 · ${String(t.getHours()).padStart(2,"0")}:${String(t.getMinutes()).padStart(2,"0")} 갱신`;
+ }catch(e){$("#sync").textContent="오프라인 · 다시 연결되면 갱신돼요"}
+}
+async function put(col,id,val){
+ const map={checks,items:custom,memos}[col];
+ if(val===null)delete map[id];else map[id]=val;render();
+ if(!KEY){$("#sync").textContent="공유 링크로 열어야 저장돼요";return}
+ pending++;$("#sync").textContent="저장 중…";
+ try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({k:KEY,col,id,val})});const d=await r.json();if(d.error)throw 0;}
+ catch(e){$("#sync").textContent="저장 실패 · 잠시 후 다시 눌러 주세요"}
+ finally{pending--;if(!pending)pull()}
+}
+const need=()=>{if(me)return true;$("#whohint").textContent="먼저 위에서 이름(다은/민정)을 골라 주세요!";$(".who-bar").scrollIntoView({block:"center"});return false};
+
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.p){me=b.dataset.p;try{localStorage.setItem("ps_me",me)}catch(x){}render();return}
+ if(b.dataset.k){const k=b.dataset.k,who=k.split("~")[1];if(who==="both"&&!need())return;const nv=!on(k);put("checks",k,{done:nv,by:who==="both"?me:who,at:Date.now()});return}
+ if(b.dataset.f){filter=b.dataset.f;render()}
+ if(b.dataset.rmc){put("items",b.dataset.rmc,null);["~daeun","~minjeong","~both"].forEach(s=>{if(checks["c_"+b.dataset.rmc+s])put("checks","c_"+b.dataset.rmc+s,null)})}
+ if(b.dataset.rmm){put("memos",b.dataset.rmm,null);if(editing===b.dataset.rmm){editing=null;$("#memob").textContent="메모 남기기"}}
+ if(b.dataset.ed){const m=memos[b.dataset.ed];if(!m)return;editing=b.dataset.ed;$("#memot").value=m.text;$("#memol").value=m.link||"";$("#memog").value=m.tag;$("#memob").textContent="수정 저장";$("#memot").focus()}
+});
+$("#addf").addEventListener("submit",e=>{e.preventDefault();const t=$("#addt").value.trim();if(!t||!need())return;put("items",nid(),{text:t,g:$("#addg").value,e:$("#adde").value==="1",by:me,at:Date.now()});$("#addt").value=""});
+$("#memof").addEventListener("submit",e=>{e.preventDefault();const t=$("#memot").value.trim();if(!t||!need())return;const link=safe($("#memol").value.trim());
+ if(editing&&memos[editing]){const m=memos[editing];put("memos",editing,{text:t,link,tag:$("#memog").value,by:m.by,at:m.at,ed:Date.now()})}
+ else put("memos",nid(),{text:t,link,tag:$("#memog").value,by:me,at:Date.now()});
+ editing=null;$("#memob").textContent="메모 남기기";$("#memot").value="";$("#memol").value="";try{localStorage.removeItem("ps_draft")}catch(x){}});
+try{const d=localStorage.getItem("ps_draft");if(d)$("#memot").value=d}catch(e){}
+$("#memot").addEventListener("input",()=>{try{localStorage.setItem("ps_draft",$("#memot").value)}catch(e){}});
+
+
+render();pull();
+setInterval(()=>{if(document.visibilityState==="visible")pull()},20000);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")pull()});
+}
+</script>
+</body>
+</html>
