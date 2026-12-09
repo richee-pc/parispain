@@ -214,7 +214,7 @@ details[open]>summary .cnt::after{transform:rotate(180deg)}
 .guide{align-items:start}
 .g h3{font-size:20px;color:var(--wine)}
 .g ul{margin:0;padding-left:18px}.g li{margin-bottom:8px}
-.g li b{white-space:nowrap}
+
 .go{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .go a{font-size:13.5px;font-weight:500;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;white-space:nowrap}
 .go a:hover{border-color:var(--wine);color:var(--wine)}
@@ -303,7 +303,7 @@ details[open]>summary .cnt::after{transform:rotate(180deg)}
 .mgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px;align-items:start}
 .comp{background:var(--bg);border-radius:16px;padding:18px}
 .comp textarea,.comp input{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
-.comp textarea{min-height:130px;resize:vertical}
+.comp textarea{min-height:96px;resize:vertical}
 .comp input{margin-top:8px;min-height:46px}
 .comp .r{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .comp select{flex:1;min-height:46px;padding:0 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
@@ -321,7 +321,7 @@ details[open]>summary .cnt::after{transform:rotate(180deg)}
 </style>
 <section class="band pane" data-tab="memo" id="memo"><div class="wrap">
  <h2>메모 보드</h2>
- <p class="sub">맛집, 예약번호, 가고 싶은 곳, 정산할 돈까지 둘이 같이 적어요. 드라이브 파일 링크를 붙이면 바로 열 수 있어요.</p>
+ <p class="sub">맛집, 예약번호, 정산할 돈까지 둘이 같이 적어요.</p>
  <div class="mgrid">
   <form class="comp" id="memof"><textarea id="memot" maxlength="2000" placeholder="예: 1/14 오르세 10:30 예약 완료!" aria-label="메모 내용"></textarea><input id="memol" type="url" placeholder="링크 (선택) https://…" aria-label="링크">
    <div class="r"><select id="memog" aria-label="태그"></select><button class="btn" id="memob">메모 남기기</button></div></form>
