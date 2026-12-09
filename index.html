@@ -141,17 +141,23 @@ nav.tabs button[aria-current=true]{background:var(--wine);color:light-dark(#fff,
 .pick[data-p=daeun][aria-pressed=true]{background:var(--da);border-color:var(--da);color:#fff}
 .pick[data-p=minjeong][aria-pressed=true]{background:var(--mj);border-color:var(--mj);color:#fff}
 .who-bar small{color:var(--mute);flex-basis:100%}
-.progs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-bottom:24px}
-.pg{background:var(--bg);border-radius:14px;padding:12px 16px}
+.progs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:20px}
+.pg{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14.5px}
 .pg div{display:flex;justify-content:space-between;font-weight:700}
 .pg .bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:8px}
 .pg .bar i{display:block;height:100%;width:0;transition:width .4s}
 .groups{display:grid;gap:18px}
-.grp{background:var(--bg);border-radius:16px;padding:18px 20px 8px}
-.grp h3{font-size:21px}
-.grp>small{color:var(--mute);font-size:13.5px}
+.grp{background:var(--bg);border-radius:16px;padding:0 18px}
+.grp>summary,.g>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:16px 0;min-height:56px}
+.grp>summary::-webkit-details-marker,.g>summary::-webkit-details-marker{display:none}
+.grp h3{font-size:20px}
+.grp summary small{display:block;color:var(--mute);font-size:13.5px}
+.cnt{font-size:14px;font-weight:700;color:var(--mute);white-space:nowrap}
+.cnt::after{content:" ▾";display:inline-block;transition:transform .2s}
+details[open]>summary .cnt::after{transform:rotate(180deg)}
+.grp[open],.g[open]{padding-bottom:14px}
 .it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;padding:13px 0;border-top:1px solid var(--line);align-items:center}
-.grp>small+.it{margin-top:10px}
+
 .it .t{font-weight:500}
 .it .x{display:block;font-size:14px;color:var(--mute)}
 .it .x a{color:var(--wine);font-weight:500;white-space:nowrap}
@@ -170,10 +176,10 @@ nav.tabs button[aria-current=true]{background:var(--wine);color:light-dark(#fff,
 </style>
 <section class="band pane" data-tab="check" id="check"><div class="wrap">
  <h2>둘이 함께 쓰는 체크리스트</h2>
- <p class="sub">여권·카드·eSIM처럼 각자 챙길 것은 이름 버튼이 두 개, 숙소 예약처럼 한 명만 하면 되는 것은 ‘완료’ 버튼 하나예요. 누른 기록은 바로 서로의 화면에 보여요.</p>
+ <p class="sub">각자 챙길 건 이름 버튼 두 개, 한 명만 하면 되는 건 ‘완료’ 하나예요. 시기를 눌러 펼쳐 보세요.</p>
  <p class="mstat" data-stat></p>
- <div class="who-bar"><span class="lbl">나는</span><button type="button" class="pick" data-p="daeun" aria-pressed="false">다은</button><button type="button" class="pick" data-p="minjeong" aria-pressed="false">민정</button><small id="whohint">이름을 고르면 내가 남긴 체크와 메모에 이름이 붙어요. 이 기기에 기억돼요.</small></div>
- <div class="progs"><div class="pg"><div><span style="color:var(--da)">다은</span><span id="p_da">0/0</span></div><div class="bar"><i id="b_da" style="background:var(--da)"></i></div></div><div class="pg"><div><span style="color:var(--mj)">민정</span><span id="p_mj">0/0</span></div><div class="bar"><i id="b_mj" style="background:var(--mj)"></i></div></div><div class="pg"><div><span style="color:var(--ok)">함께 할 일</span><span id="p_bo">0/0</span></div><div class="bar"><i id="b_bo" style="background:var(--ok)"></i></div></div></div>
+ <div class="who-bar"><span class="lbl">나는</span><button type="button" class="pick" data-p="daeun" aria-pressed="false">다은</button><button type="button" class="pick" data-p="minjeong" aria-pressed="false">민정</button><small id="whohint">먼저 내 이름을 골라 주세요.</small></div>
+ <div class="progs"><div class="pg"><div><span style="color:var(--da)">다은</span><span id="p_da">0/0</span></div><div class="bar"><i id="b_da" style="background:var(--da)"></i></div></div><div class="pg"><div><span style="color:var(--mj)">민정</span><span id="p_mj">0/0</span></div><div class="bar"><i id="b_mj" style="background:var(--mj)"></i></div></div><div class="pg"><div><span style="color:var(--ok)">함께</span><span id="p_bo">0/0</span></div><div class="bar"><i id="b_bo" style="background:var(--ok)"></i></div></div></div>
  <div class="groups" id="groups"></div>
  <form class="add" id="addf"><input id="addt" maxlength="120" placeholder="새 할 일 (예: 플라멩코 공연 예약)" aria-label="새 할 일"><select id="addg" aria-label="시기"></select><select id="adde" aria-label="방식"><option value="1">각자 체크</option><option value="0">한 명만</option></select><button class="btn">추가</button></form>
 </div></section>
@@ -204,8 +210,9 @@ nav.tabs button[aria-current=true]{background:var(--wine);color:light-dark(#fff,
 <style>
 #guide{background:var(--frost)}
 .guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px}
-.g{background:var(--bg);border-radius:16px;padding:20px 22px}
-.g h3{font-size:21px;margin-bottom:10px;color:var(--wine)}
+.g{background:var(--bg);border-radius:16px;padding:0 20px}
+.guide{align-items:start}
+.g h3{font-size:20px;color:var(--wine)}
 .g ul{margin:0;padding-left:18px}.g li{margin-bottom:8px}
 .g li b{white-space:nowrap}
 .go{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
@@ -220,37 +227,37 @@ nav.tabs button[aria-current=true]{background:var(--wine);color:light-dark(#fff,
  <h2>출발 전 알아둘 것</h2>
  <p class="sub">2026년 12월 기준으로 확인했어요. 요금은 바뀔 수 있으니 예약하기 전에 공식 사이트에서 한 번 더 보세요.</p>
  <div class="guide">
-  <div class="g"><h3>입국 서류</h3><ul>
+  <details class="g"><summary><h3>입국 서류</h3><span class="cnt"></span></summary><ul>
    <li>한국 여권은 솅겐 지역에 비자 없이 90일 머물 수 있어요. 여권은 <b>EU를 떠나는 날 + 3개월</b> 넘게 남아 있고, 발급된 지 10년이 안 돼야 해요.</li>
    <li><b>EES</b>는 2026년 4월부터 전면 시행 중이에요. 처음 입국할 때 지문과 얼굴을 등록하고, 여권에 도장은 찍지 않아요.</li>
    <li><b>ETIAS</b>는 아직 시행 전이고 시작일도 정해지지 않았어요. 돈을 받는 사칭 사이트를 조심하세요.</li>
-  </ul><div class="go"><a href="https://travel-europe.europa.eu/ees_en">EES 공식 안내</a><a href="https://travel-europe.europa.eu/etias_en">ETIAS 공식 안내</a></div></div>
-  <div class="g"><h3>예약이 필요한 곳</h3><ul>
+  </ul><div class="go"><a href="https://travel-europe.europa.eu/ees_en">EES 공식 안내</a><a href="https://travel-europe.europa.eu/etias_en">ETIAS 공식 안내</a></div></details>
+  <details class="g"><summary><h3>예약이 필요한 곳</h3><span class="cnt"></span></summary><ul>
    <li>루브르는 시간 지정 예약이에요. EU 밖 방문객 요금은 <b>€32</b>(2026.1.14 인상)이에요.</li>
    <li>베르사유와 생트샤펠도 EU 밖 방문객 요금이 더 비싸요.</li>
    <li>사그라다 파밀리아는 온라인으로만 팔고, 표에 이름이 들어가며 환불이 안 돼요(€26~40). 약 2달 전에 예약이 열려요.</li>
    <li>뮤지엄 패스가 있어도 루브르 등은 따로 시간 예약을 해야 해요.</li>
-  </ul><div class="go"><a href="https://www.louvre.fr/en">루브르</a><a href="https://sagradafamilia.org/en/">사그라다 파밀리아</a><a href="https://www.parismuseumpass.fr">뮤지엄 패스</a></div></div>
-  <div class="g"><h3>교통</h3><ul>
+  </ul><div class="go"><a href="https://www.louvre.fr/en">루브르</a><a href="https://sagradafamilia.org/en/">사그라다 파밀리아</a><a href="https://www.parismuseumpass.fr">뮤지엄 패스</a></div></details>
+  <details class="g"><summary><h3>교통</h3><span class="cnt"></span></summary><ul>
    <li>파리 공항 ↔ 시내 RER B는 공항 티켓 <b>€14</b>이에요. 종이표가 없어요.</li>
    <li>파리 메트로·RER 1회권 <b>€2.55</b>, 버스·트램 €2.05.</li>
    <li>바르셀로나–마드리드 고속열차는 AVE·Avlo, iryo, Ouigo가 다녀요. 일찍 살수록 싸요.</li>
    <li>바르셀로나는 T-casual(10회권), 마드리드도 10회권이 편해요.</li>
-  </ul><div class="go"><a href="https://www.iledefrance-mobilites.fr/en">파리 교통(IDFM)</a><a href="https://www.renfe.com">Renfe</a><a href="https://iryo.eu">iryo</a><a href="https://www.ouigo.com">Ouigo</a></div></div>
-  <div class="g"><h3>돈과 결제</h3><ul>
+  </ul><div class="go"><a href="https://www.iledefrance-mobilites.fr/en">파리 교통(IDFM)</a><a href="https://www.renfe.com">Renfe</a><a href="https://iryo.eu">iryo</a><a href="https://www.ouigo.com">Ouigo</a></div></details>
+  <details class="g"><summary><h3>돈과 결제</h3><span class="cnt"></span></summary><ul>
    <li>트래블 체크카드와 신용카드를 2장 이상 따로 보관하세요. 카드를 대기만 하면 되는 비접촉 결제가 거의 어디서나 돼요.</li>
    <li>현금은 1인 €100~200이면 충분해요. 카드 결제 때는 원화 말고 <b>EUR</b>로 하세요.</li>
    <li>숙박세는 1인 1박마다 붙어요. 바르셀로나 호텔은 1인 1박 약 <b>€7.5~12</b>이에요.</li>
    <li>택스리펀은 프랑스의 경우 한 매장에서 하루 €100 넘게 사면 받을 수 있어요. 승인은 마드리드 공항에서 받아요.</li>
-  </ul></div>
-  <div class="g"><h3>날씨와 짐</h3>
+  </ul></details>
+  <details class="g"><summary><h3>날씨와 짐</h3><span class="cnt"></span></summary>
    <table class="wx"><tbody><tr><td>파리 · 비 자주</td><td>3~8°C</td></tr><tr><td>바르셀로나</td><td>6~14°C</td></tr><tr><td>마드리드 · 아침 영하</td><td>1~11°C</td></tr></tbody></table>
-   <ul><li>방수 코트, 히트텍, 목도리·장갑, 방수 운동화, 접이식 우산을 챙기세요.</li><li>전압은 230V라 한국 플러그를 그대로 써요. 보조배터리는 기내에만 들고 탈 수 있어요.</li></ul></div>
-  <div class="g"><h3>통신과 안전</h3><ul>
+   <ul><li>방수 코트, 히트텍, 목도리·장갑, 방수 운동화, 접이식 우산을 챙기세요.</li><li>전압은 230V라 한국 플러그를 그대로 써요. 보조배터리는 기내에만 들고 탈 수 있어요.</li></ul></details>
+  <details class="g"><summary><h3>통신과 안전</h3><span class="cnt"></span></summary><ul>
    <li>유럽 eSIM이나 로밍으로 프랑스와 스페인 둘 다 되는지 확인하세요.</li>
    <li>소매치기는 파리 메트로와 에펠탑 주변, 람블라스 거리, 솔 광장에서 특히 조심하세요.</li>
    <li>긴급 전화는 <b>112</b>, 외교부 영사콜센터는 <b>+82-2-3210-0404</b>예요.</li>
-  </ul><div class="go"><a href="https://www.0404.go.kr">해외안전여행</a><a href="https://www.ratp.fr/en">RATP 운행·파업 정보</a></div></div>
+  </ul><div class="go"><a href="https://www.0404.go.kr">해외안전여행</a><a href="https://www.ratp.fr/en">RATP 운행·파업 정보</a></div></details>
  </div>
  <p class="note">기온은 평년 대략값이에요. 숙박세와 입장료는 2026년 발표 기준이에요.</p>
 </div></section>
@@ -359,6 +366,7 @@ const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const safe=u=>/^https:\/\//.test(u||"")?u:"";
 let db=null,local=false,me="";
 let checks={},custom={},memos={},filter="전체",editing=null;
+const openG=new Set(["now"]);
 try{me=localStorage.getItem("ps_me")||""}catch(e){}
 
 {const t=new Date(),a=new Date(t.getFullYear(),t.getMonth(),t.getDate()),dep=new Date(2027,0,12),end=new Date(2027,0,28),n=Math.round((dep-a)/864e5);
@@ -374,19 +382,21 @@ const on=k=>!!(checks[k]&&checks[k].done);
 
 function render(){
  document.querySelectorAll(".pick").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.p===me)));
- $("#whohint").textContent=me?`${P[me]} 님으로 기록하고 있어요. 이 기기에 기억돼요.`:"먼저 이름을 골라 주세요. 그래야 체크와 메모에 이름이 붙어요.";
+ $("#whohint").textContent=me?`${P[me]} 님으로 기록 중`:"먼저 내 이름을 골라 주세요.";
  const all=ITEMS.concat(Object.entries(custom).map(([id,c])=>({id:"c_"+id,cid:id,g:c.g,e:c.e?1:0,t:c.text,d:`${P[c.by]||"누군가"} 추가`,u:""})));
  let da=0,mj=0,ea=0,bo=0,bt=0;
  $("#groups").innerHTML=GR.map(g=>{
   const its=all.filter(i=>i.g===g[0]);if(!its.length)return"";
-  return `<div class="grp"><h3>${g[1]}</h3><small>${g[2]}</small>`+its.map(i=>{
+  let gd=0,gt=0;const body=its.map(i=>{
    let pills,full;
    if(i.e){ea++;const a=on(i.id+"~daeun"),b=on(i.id+"~minjeong");if(a)da++;if(b)mj++;full=a&&b;
     pills=["daeun","minjeong"].map(p=>`<button type="button" class="pill ${p}" data-k="${esc(i.id)}~${p}" aria-pressed="${on(i.id+"~"+p)}">${on(i.id+"~"+p)?"✓ ":""}${P[p]}</button>`).join("")}
    else{bt++;const c=checks[i.id+"~both"];full=on(i.id+"~both");if(full)bo++;
     pills=`<button type="button" class="pill both" data-k="${esc(i.id)}~both" aria-pressed="${full}">${full?`✓ ${esc(P[c.by]||"")} 완료`:"완료"}</button>`}
+   gt++;if(full)gd++;
    const link=safe(i.u)?` · <a href="${esc(i.u)}">바로가기 ↗</a>`:i.u==="#drive"?` · <a href="#" data-go="drive">서류함 열기</a>`:"";
-   return `<div class="it${full?" all":""}"><div><span class="t">${esc(i.t)}</span><span class="x">${esc(i.d)}${link}</span></div><div class="tg">${pills}${i.cid?`<button type="button" class="rm" data-rmc="${esc(i.cid)}" aria-label="항목 삭제">삭제</button>`:""}</div></div>`}).join("")+`</div>`}).join("");
+   return `<div class="it${full?" all":""}"><div><span class="t">${esc(i.t)}</span><span class="x">${esc(i.d)}${link}</span></div><div class="tg">${pills}${i.cid?`<button type="button" class="rm" data-rmc="${esc(i.cid)}" aria-label="항목 삭제">삭제</button>`:""}</div></div>`}).join("");
+  return `<details class="grp" data-g="${g[0]}"${openG.has(g[0])?" open":""}><summary><span><h3>${g[1]}</h3><small>${g[2]}</small></span><span class="cnt">${gd}/${gt}</span></summary>${body}</details>`}).join("");
  const set=(k,n,t)=>{$("#p_"+k).textContent=`${n}/${t}`;$("#b_"+k).style.width=(t?n/t*100:0)+"%"};
  set("da",da,ea);set("mj",mj,ea);set("bo",bo,bt);
  $("#chips").innerHTML=["전체"].concat(TAGS).map(t=>`<button type="button" class="chip" data-f="${t}" aria-pressed="${t===filter}">${t}</button>`).join("");
@@ -445,6 +455,7 @@ document.querySelector("nav.tabs").addEventListener("click",e=>{const b=e.target
 document.addEventListener("click",e=>{const a=e.target.closest("a[data-go]");if(a){e.preventDefault();tab(a.dataset.go,true)}});
 {let t="plan";try{t=localStorage.getItem("ps_tab")||"plan"}catch(e){}if(!document.querySelector('.pane[data-tab="'+t+'"]'))t="plan";tab(t,false)}
 new MutationObserver(()=>{document.querySelectorAll("[data-stat]").forEach(x=>x.textContent=$("#sync").textContent)}).observe($("#sync"),{childList:true,characterData:true,subtree:true});
+document.addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("grp")){d.open?openG.add(d.dataset.g):openG.delete(d.dataset.g)}},true);
 render();pull();
 setInterval(()=>{if(document.visibilityState==="visible")pull()},20000);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")pull()});
