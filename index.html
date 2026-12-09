@@ -43,7 +43,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .scene{position:absolute;inset:auto 0 0 0;height:clamp(190px,24vw,280px);width:100%;z-index:1}
 .snow{position:absolute;inset:0;z-index:2;pointer-events:none;background-image:radial-gradient(2.5px 2.5px at 20px 30px,#fff 60%,transparent),radial-gradient(2px 2px at 90px 120px,#fff 60%,transparent),radial-gradient(3px 3px at 160px 60px,#fff 60%,transparent),radial-gradient(2px 2px at 230px 170px,#fff 60%,transparent),radial-gradient(2.5px 2.5px at 300px 90px,#fff 60%,transparent);background-size:320px 220px;opacity:.85;animation:fall 14s linear infinite}
 @keyframes fall{to{background-position:40px 220px,-30px 220px,20px 220px,-20px 220px,30px 220px}}
-@media(max-width:600px){.dday{position:static;display:inline-block;margin-top:16px}}
+@media(max-width:600px){.dday{position:static;display:inline-block;margin-top:14px;padding:8px 14px}.sky{min-height:340px}.sky h1{font-size:40px}.sky p{font-size:14.5px}.scene{height:150px}}
 </style>
 <header class="sky">
  <div class="snow"></div>
@@ -90,17 +90,21 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
  <div class="stop"><h3>파리</h3><div class="d">1/12 – 1/21</div><div class="n">9박 · 샤를드골 18:30 도착</div><span class="leg">✈ 1/21 15:20 → BCN 17:05</span></div>
  <div class="stop"><h3>바르셀로나</h3><div class="d">1/21 – 1/25</div><div class="n">4박</div><span class="leg">🚄 1/25 → 마드리드</span></div>
  <div class="stop"><h3>마드리드</h3><div class="d">1/25 – 1/28</div><div class="n">3박 · 21:25 출국</div></div>
- <div class="fl" style="grid-column:1/-1"><span><b>IN</b>파리 샤를드골 1/12(화) 18:30</span><span><b>OUT</b>마드리드 바라하스 1/28(목) 21:25</span></div>
 </div></section>
 
 <style>
 nav.tabs{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 nav.tabs .wrap{display:flex;gap:2px;overflow-x:auto;padding:8px max(5vw,16px);max-width:none}
-nav.tabs a{flex:none;text-decoration:none;font-weight:500;padding:8px 14px;border-radius:999px}
-nav.tabs a:hover{background:var(--frost)}
+nav.tabs button{flex:none;border:0;background:none;cursor:pointer;font-weight:500;padding:9px 16px;border-radius:999px;min-height:42px}
+nav.tabs button:hover{background:var(--frost)}
+nav.tabs button[aria-current=true]{background:var(--wine);color:light-dark(#fff,#0f1419);font-weight:700}
+.pane{display:none}.pane.on{display:block}
+@media(max-width:700px){nav.tabs{position:fixed;top:auto;bottom:0;left:0;right:0;border-top:1px solid var(--line);border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px)}nav.tabs .wrap{padding:6px 6px;gap:4px;overflow:visible}nav.tabs button{flex:1 1 0;padding:8px 2px;font-size:15px;border-radius:12px}#sync{display:none}body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}}
+.mstat{display:none;font-size:13px;color:var(--mute);margin:-14px 0 18px}
+@media(max-width:700px){.mstat{display:block}}
 #sync{flex:none;margin-left:auto;align-self:center;font-size:13px;color:var(--mute);white-space:nowrap;padding-left:12px}
 </style>
-<nav class="tabs"><div class="wrap"><a href="#plan">일정</a><a href="#check">체크리스트</a><a href="#drive">서류함</a><a href="#guide">준비 가이드</a><a href="#links">추천 링크</a><a href="#memo">메모</a><span id="sync">연결 중…</span></div></nav>
+<nav class="tabs" aria-label="메뉴"><div class="wrap"><button type="button" data-tab="plan">일정</button><button type="button" data-tab="check">체크</button><button type="button" data-tab="drive">서류함</button><button type="button" data-tab="guide">가이드</button><button type="button" data-tab="memo">메모</button><span id="sync">연결 중…</span></div></nav>
 
 <style>
 .sched{border-top:2px solid var(--ink)}
@@ -114,7 +118,7 @@ nav.tabs a:hover{background:var(--frost)}
 .tag.bcn{background:#d9861a}.tag.mad{background:#2f9b78}.tag.gen{background:#7a8899}
 @media(max-width:600px){.row{grid-template-columns:1fr;gap:6px}}
 </style>
-<section class="band" id="plan"><div class="wrap">
+<section class="band pane" data-tab="plan" id="plan"><div class="wrap">
  <h2>일정과 이동 타이밍</h2>
  <p class="sub">이동하는 날 4일이 가장 빡빡해요. 그날그날 미리 정해 둘 것을 함께 적었어요.</p>
  <div class="sched">
@@ -163,9 +167,10 @@ nav.tabs a:hover{background:var(--frost)}
 .btn{min-height:46px;padding:0 20px;border:0;border-radius:12px;background:var(--wine);color:light-dark(#fff,#0f1419);font-weight:700;cursor:pointer}
 @media(max-width:600px){.it{grid-template-columns:1fr}.tg{justify-content:flex-start}}
 </style>
-<section class="band" id="check"><div class="wrap">
+<section class="band pane" data-tab="check" id="check"><div class="wrap">
  <h2>둘이 함께 쓰는 체크리스트</h2>
  <p class="sub">여권·카드·eSIM처럼 각자 챙길 것은 이름 버튼이 두 개, 숙소 예약처럼 한 명만 하면 되는 것은 ‘완료’ 버튼 하나예요. 누른 기록은 바로 서로의 화면에 보여요.</p>
+ <p class="mstat" data-stat></p>
  <div class="who-bar"><span class="lbl">나는</span><button type="button" class="pick" data-p="daeun" aria-pressed="false">다은</button><button type="button" class="pick" data-p="minjeong" aria-pressed="false">민정</button><small id="whohint">이름을 고르면 내가 남긴 체크와 메모에 이름이 붙어요. 이 기기에 기억돼요.</small></div>
  <div class="progs"><div class="pg"><div><span style="color:var(--da)">다은</span><span id="p_da">0/0</span></div><div class="bar"><i id="b_da" style="background:var(--da)"></i></div></div><div class="pg"><div><span style="color:var(--mj)">민정</span><span id="p_mj">0/0</span></div><div class="bar"><i id="b_mj" style="background:var(--mj)"></i></div></div><div class="pg"><div><span style="color:var(--ok)">함께 할 일</span><span id="p_bo">0/0</span></div><div class="bar"><i id="b_bo" style="background:var(--ok)"></i></div></div></div>
  <div class="groups" id="groups"></div>
@@ -183,16 +188,14 @@ nav.tabs a:hover{background:var(--frost)}
 .drv ul{margin:0;padding-left:20px}
 @media(max-width:760px){.drv{grid-template-columns:1fr}}
 </style>
-<section class="band" id="drive"><div class="wrap">
+<section class="band pane" data-tab="drive" id="drive"><div class="wrap">
  <h2>구글 드라이브 서류함</h2>
  <p class="sub">항공권·숙소 바우처·입장권 PDF는 드라이브에 모아 두고, 여기서 바로 열어요. 폴더 정리까지 끝내 두었어요.</p>
  <div class="drv">
   <div class="folders" id="folders"></div>
   <ul>
    <li>휴대폰 드라이브 앱에서 파일을 길게 눌러 <b>오프라인 사용</b>을 켜 두면 현지에서 데이터가 없어도 열려요.</li>
-   <li>민정 님도 파일을 올리려면 이 폴더를 드라이브에서 <b>민정 님 이메일로 공유</b>해야 해요. 페이지 링크와는 따로예요.</li>
-   <li>여권 사본처럼 민감한 파일은 ‘링크가 있는 모든 사용자’ 공유를 쓰지 마세요.</li>
-   <li>예약번호나 파일 위치는 아래 메모에 드라이브 링크로 붙여 두면 찾기 쉬워요.</li>
+      <li>여권 사본처럼 민감한 파일은 ‘링크가 있는 모든 사용자’ 공유를 쓰지 마세요.</li>
   </ul>
  </div>
 </div></section>
@@ -212,7 +215,7 @@ nav.tabs a:hover{background:var(--frost)}
 .wx td:last-child{text-align:right;white-space:nowrap;font-weight:700}
 .note{font-size:13px;color:var(--mute);margin-top:18px}
 </style>
-<section class="band" id="guide"><div class="wrap">
+<section class="band pane" data-tab="guide" id="guide"><div class="wrap">
  <h2>출발 전 알아둘 것</h2>
  <p class="sub">2026년 12월 기준으로 확인했어요. 요금은 바뀔 수 있으니 예약하기 전에 공식 사이트에서 한 번 더 보세요.</p>
  <div class="guide">
@@ -252,6 +255,7 @@ nav.tabs a:hover{background:var(--frost)}
 </div></section>
 
 <style>
+#links{background:var(--frost)}
 .cities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .city{border-top:4px solid var(--wine);padding-top:12px}
 .city:nth-child(2){border-color:#d9861a}.city:nth-child(3){border-color:#2f9b78}
@@ -261,7 +265,7 @@ nav.tabs a:hover{background:var(--frost)}
 .city a:hover b{color:var(--wine)}
 @media(max-width:760px){.cities{grid-template-columns:1fr}}
 </style>
-<section class="band" id="links"><div class="wrap">
+<section class="band pane" data-tab="guide" id="links" style="padding-top:0"><div class="wrap">
  <h2>추천 링크</h2>
  <p class="sub">모두 공식 사이트예요. 표를 살 때는 리셀러보다 공식 사이트가 가격과 환불 규정이 분명해요.</p>
  <div class="cities">
@@ -307,7 +311,7 @@ nav.tabs a:hover{background:var(--frost)}
 .empty{color:var(--mute);padding:20px 0}
 @media(max-width:760px){.mgrid{grid-template-columns:1fr}}
 </style>
-<section class="band" id="memo"><div class="wrap">
+<section class="band pane" data-tab="memo" id="memo"><div class="wrap">
  <h2>메모 보드</h2>
  <p class="sub">맛집, 예약번호, 가고 싶은 곳, 정산할 돈까지 둘이 같이 적어요. 드라이브 파일 링크를 붙이면 바로 열 수 있어요.</p>
  <div class="mgrid">
@@ -317,7 +321,7 @@ nav.tabs a:hover{background:var(--frost)}
  </div>
 </div></section>
 
-<footer class="band" style="padding-block:26px;font-size:13.5px;background:var(--butter)"><div class="wrap">체크와 메모는 PariSpain 체크·메모 데이터 시트에 저장돼요. 이 링크는 둘만 가지고 있어 주세요. Bon voyage · ¡Buen viaje!</div></footer>
+<footer class="band" style="padding-block:22px;font-size:13.5px;background:var(--butter)"><div class="wrap">이 링크는 둘만 가지고 있어 주세요 · Bon voyage · ¡Buen viaje!</div></footer>
 
 <script>
 {
@@ -380,7 +384,7 @@ function render(){
     pills=["daeun","minjeong"].map(p=>`<button type="button" class="pill ${p}" data-k="${esc(i.id)}~${p}" aria-pressed="${on(i.id+"~"+p)}">${on(i.id+"~"+p)?"✓ ":""}${P[p]}</button>`).join("")}
    else{bt++;const c=checks[i.id+"~both"];full=on(i.id+"~both");if(full)bo++;
     pills=`<button type="button" class="pill both" data-k="${esc(i.id)}~both" aria-pressed="${full}">${full?`✓ ${esc(P[c.by]||"")} 완료`:"완료"}</button>`}
-   const link=safe(i.u)?` · <a href="${esc(i.u)}">바로가기 ↗</a>`:i.u==="#drive"?` · <a href="#drive">서류함 ↓</a>`:"";
+   const link=safe(i.u)?` · <a href="${esc(i.u)}">바로가기 ↗</a>`:i.u==="#drive"?` · <a href="#" data-go="drive">서류함 열기</a>`:"";
    return `<div class="it${full?" all":""}"><div><span class="t">${esc(i.t)}</span><span class="x">${esc(i.d)}${link}</span></div><div class="tg">${pills}${i.cid?`<button type="button" class="rm" data-rmc="${esc(i.cid)}" aria-label="항목 삭제">삭제</button>`:""}</div></div>`}).join("")+`</div>`}).join("");
  const set=(k,n,t)=>{$("#p_"+k).textContent=`${n}/${t}`;$("#b_"+k).style.width=(t?n/t*100:0)+"%"};
  set("da",da,ea);set("mj",mj,ea);set("bo",bo,bt);
@@ -434,6 +438,12 @@ try{const d=localStorage.getItem("ps_draft");if(d)$("#memot").value=d}catch(e){}
 $("#memot").addEventListener("input",()=>{try{localStorage.setItem("ps_draft",$("#memot").value)}catch(e){}});
 
 
+function tab(t,scroll){document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.dataset.tab===t));document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-current",String(b.dataset.tab===t)));try{localStorage.setItem("ps_tab",t)}catch(e){}
+ if(scroll){const n=document.querySelector("nav.tabs"),top=window.innerWidth<=700?document.querySelector(".route").offsetTop+document.querySelector(".route").offsetHeight:n.offsetTop;if(window.scrollY>top||window.innerWidth<=700)window.scrollTo({top:top,behavior:"smooth"})}}
+document.querySelector("nav.tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-tab]");if(b)tab(b.dataset.tab,true)});
+document.addEventListener("click",e=>{const a=e.target.closest("a[data-go]");if(a){e.preventDefault();tab(a.dataset.go,true)}});
+{let t="plan";try{t=localStorage.getItem("ps_tab")||"plan"}catch(e){}if(!document.querySelector('.pane[data-tab="'+t+'"]'))t="plan";tab(t,false)}
+new MutationObserver(()=>{document.querySelectorAll("[data-stat]").forEach(x=>x.textContent=$("#sync").textContent)}).observe($("#sync"),{childList:true,characterData:true,subtree:true});
 render();pull();
 setInterval(()=>{if(document.visibilityState==="visible")pull()},20000);
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")pull()});
