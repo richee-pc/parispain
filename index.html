@@ -162,6 +162,17 @@ nav.tabs button[aria-current=true]{background:var(--wine);color:light-dark(#fff,
 .cnt::after{content:" ▾";display:inline-block;transition:transform .2s}
 details[open]>summary .cnt::after{transform:rotate(180deg)}
 .grp[open],.g[open]{padding-bottom:14px}
+.pkhint{margin:6px 2px 4px;font-size:13.5px;color:var(--mute)}
+.pcat{margin-top:16px}
+.pcat h4{margin:0 0 8px;font:700 14px "Noto Sans KR";color:var(--mute)}
+.pis{display:flex;flex-wrap:wrap;gap:7px}
+.pi{position:relative;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;min-height:40px;padding:0 14px;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.pi.mine{border-color:var(--wine);background:light-dark(#e3f2fc,#173049);font-weight:700}
+.pi.both{color:var(--mute);text-decoration:line-through}
+.dots{display:inline-flex;gap:3px}
+.d1,.d2{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--da);vertical-align:1px}
+.d2{background:var(--mj)}
+.pkhint .d1,.pkhint .d2{margin:0 3px 0 6px}
 .pkh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 14px;margin:18px 2px -4px;padding-top:18px;border-top:2px dashed light-dark(#bcd6ea,#2a4560)}
 .pkh h3{font-size:24px}
 .pkh span{font-size:14.5px;white-space:nowrap}
@@ -182,7 +193,6 @@ details[open]>summary .cnt::after{transform:rotate(180deg)}
 .add input{flex:1 1 260px}
 .btn{min-height:46px;padding:0 20px;border:0;border-radius:12px;background:var(--wine);color:light-dark(#fff,#0f1419);font-weight:700;cursor:pointer}
 @media(max-width:600px){.it{grid-template-columns:1fr}.tg{justify-content:flex-start}}
-@media(max-width:600px){details[data-g^="p_"] .it{grid-template-columns:minmax(0,1fr) auto;padding:9px 0}details[data-g^="p_"] .tg{justify-content:flex-end;flex-wrap:nowrap;gap:4px}details[data-g^="p_"] .pill{min-width:54px;min-height:36px;padding:0 9px;font-size:13.5px}details[data-g^="p_"] .it .x{font-size:13px}}
 </style>
 <section class="band pane" data-tab="check" id="check"><div class="wrap">
  <h2>둘이 함께 쓰는 체크리스트</h2>
@@ -191,6 +201,7 @@ details[open]>summary .cnt::after{transform:rotate(180deg)}
  <div class="who-bar"><span class="lbl">나는</span><button type="button" class="pick" data-p="daeun" aria-pressed="false">다은</button><button type="button" class="pick" data-p="minjeong" aria-pressed="false">민정</button><small id="whohint">먼저 내 이름을 골라 주세요.</small></div>
  <div class="progs"><div class="pg"><div><span style="color:var(--da)">다은</span><span id="p_da">0/0</span></div><div class="bar"><i id="b_da" style="background:var(--da)"></i></div></div><div class="pg"><div><span style="color:var(--mj)">민정</span><span id="p_mj">0/0</span></div><div class="bar"><i id="b_mj" style="background:var(--mj)"></i></div></div><div class="pg"><div><span style="color:var(--ok)">함께</span><span id="p_bo">0/0</span></div><div class="bar"><i id="b_bo" style="background:var(--ok)"></i></div></div></div>
  <div class="groups" id="groups"></div>
+ <div id="pack"></div>
  <form class="add" id="addf"><input id="addt" maxlength="120" placeholder="새 할 일 (예: 플라멩코 공연 예약)" aria-label="새 할 일"><select id="addg" aria-label="시기"></select><select id="adde" aria-label="방식"><option value="1">각자 체크</option><option value="0">한 명만</option></select><button class="btn">추가</button></form>
 </div></section>
 
@@ -485,7 +496,7 @@ function render(){
  const all=ITEMS.concat(Object.entries(custom).map(([id,c])=>({id:"c_"+id,cid:id,g:c.g,e:c.e?1:0,t:c.text,d:`${P[c.by]||"누군가"} 추가`,u:""})));
  let da=0,mj=0,ea=0,bo=0,bt=0,pda=0,pmj=0,pt=0;const pkHead="@@PK@@";
  $("#groups").innerHTML=GR.map(g=>{
-  const its=all.filter(i=>i.g===g[0]);if(!its.length)return"";const isP=g[0].startsWith("p_");
+  const its=all.filter(i=>i.g===g[0]);if(!its.length)return"";const isP=g[0].startsWith("p_");if(isP)return"";
   let gd=0,gt=0;const body=its.map(i=>{
    let pills,full;
    if(i.e){const a=on(i.id+"~daeun"),b=on(i.id+"~minjeong");if(isP){pt++;if(a)pda++;if(b)pmj++}else{ea++;if(a)da++;if(b)mj++}full=a&&b;
@@ -495,8 +506,12 @@ function render(){
    gt++;if(full)gd++;
    const link=safe(i.u)?` · <a href="${esc(i.u)}">바로가기 ↗</a>`:i.u==="#drive"?` · <a href="#" data-go="drive">서류함 열기</a>`:i.u==="#memo"?` · <a href="#" data-go="memo">메모 열기</a>`:"";
    return `<div class="it${full?" all":""}"><div><span class="t">${esc(i.t)}</span><span class="x">${esc(i.d)}${link}</span></div><div class="tg">${pills}${i.cid?`<button type="button" class="rm" data-rmc="${esc(i.cid)}" aria-label="항목 삭제">삭제</button>`:""}</div></div>`}).join("");
-  return (g[0]==="p_doc"?pkHead:"")+`<details class="grp" data-g="${g[0]}"${openG.has(g[0])?" open":""}><summary><span><h3>${g[1]}</h3><small>${g[2]}</small></span><span class="cnt">${gd}/${gt}</span></summary>${body}</details>`}).join("");
- $("#groups").innerHTML=$("#groups").innerHTML.replace(pkHead,`<div class="pkh"><h3>짐 싸기</h3><span><b style="color:var(--da)">다은 ${pda}/${pt}</b> · <b style="color:var(--mj)">민정 ${pmj}/${pt}</b></span></div>`);
+  return `<details class="grp" data-g="${g[0]}"${openG.has(g[0])?" open":""}><summary><span><h3>${g[1]}</h3><small>${g[2]}</small></span><span class="cnt">${gd}/${gt}</span></summary>${body}</details>`}).join("");
+ {const P_=GR.filter(g=>g[0].startsWith("p_"));let a1=0,a2=0,tt=0;
+  const cats=P_.map(g=>{const its=all.filter(i=>i.g===g[0]);if(!its.length)return"";
+   return `<div class="pcat"><h4>${esc(g[1])}</h4><div class="pis">`+its.map(i=>{const d1=on(i.id+"~daeun"),d2=on(i.id+"~minjeong");tt++;if(d1)a1++;if(d2)a2++;const mine=me&&on(i.id+"~"+me);
+    return `<button type="button" class="pi${mine?" mine":""}${d1&&d2?" both":""}" data-pk="${esc(i.id)}" aria-pressed="${!!mine}">${esc(i.t)}<span class="dots">${d1?'<i class="d1"></i>':""}${d2?'<i class="d2"></i>':""}</span></button>`}).join("")+`</div></div>`}).join("");
+  $("#pack").innerHTML=`<div class="pkh"><h3>짐 싸기</h3><span><b style="color:var(--da)">다은 ${a1}/${tt}</b> · <b style="color:var(--mj)">민정 ${a2}/${tt}</b></span></div><p class="pkhint">${me?`${P[me]} 님으로 체크돼요 · 다시 누르면 취소`:"위에서 내 이름을 먼저 골라 주세요"} · <i class="d1"></i>다은 <i class="d2"></i>민정</p>`+cats;}
  const set=(k,n,t)=>{$("#p_"+k).textContent=`${n}/${t}`;$("#b_"+k).style.width=(t?n/t*100:0)+"%"};
  set("da",da,ea);set("mj",mj,ea);set("bo",bo,bt);
  $("#chips").innerHTML=["전체"].concat(TAGS).map(t=>`<button type="button" class="chip" data-f="${t}" aria-pressed="${t===filter}">${t}</button>`).join("");
@@ -556,6 +571,7 @@ const need=()=>{if(me)return true;$("#whohint").textContent="먼저 위에서 �
 document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
  if(b.dataset.p){me=b.dataset.p;try{localStorage.setItem("ps_me",me)}catch(x){}render();return}
+ if(b.dataset.pk){if(!need())return;const k=b.dataset.pk+"~"+me;put("checks",k,{done:!on(k),by:me,at:Date.now()});return}
  if(b.dataset.k){const k=b.dataset.k,who=k.split("~")[1];if(who==="both"&&!need())return;const nv=!on(k);put("checks",k,{done:nv,by:who==="both"?me:who,at:Date.now()});return}
  if(b.dataset.f){filter=b.dataset.f;render()}
  if(b.dataset.rmc){del("items",b.dataset.rmc,custom,"할 일을 지웠어요")}
