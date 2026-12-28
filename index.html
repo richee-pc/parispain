@@ -162,6 +162,9 @@ nav.tabs button[aria-current=true]{background:var(--wine);color:light-dark(#fff,
 .cnt::after{content:" ▾";display:inline-block;transition:transform .2s}
 details[open]>summary .cnt::after{transform:rotate(180deg)}
 .grp[open],.g[open]{padding-bottom:14px}
+.pkh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 14px;margin:18px 2px -4px;padding-top:18px;border-top:2px dashed light-dark(#bcd6ea,#2a4560)}
+.pkh h3{font-size:24px}
+.pkh span{font-size:14.5px;white-space:nowrap}
 .it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;padding:13px 0;border-top:1px solid var(--line);align-items:center}
 
 .it .t{font-weight:500}
@@ -381,7 +384,7 @@ details[open]>summary .cnt::after{transform:rotate(180deg)}
 <script>
 {
 const P={daeun:"다은",minjeong:"민정"};
-const GR=[["now","지금 바로 · 12월 중순까지","빨리 매진되거나 가격이 오르는 것"],["dec","12월 말까지","예약과 결제 마무리"],["week","출발 1주 전","돈 · 통신 · 서류"],["eve","출발 전날","짐 싸기와 최종 확인"],["local","여행 중","이동하는 날 챙길 것"]];
+const GR=[["now","지금 바로 · 예약","빨리 매진되거나 가격이 오르는 것"],["dec","이번 주 안에","예약과 결제 마무리"],["week","출발 1주 전","돈 · 통신 · 서류"],["eve","출발 전날","짐 싸기와 최종 확인"],["local","여행 중","이동하는 날 챙길 것"],["p_doc","필수 서류·돈","가방 안쪽 지퍼에"],["p_cabin","기내 가방","보조배터리는 꼭 기내로"],["p_wash","세면·샤워","100ml 넘는 액체는 위탁 수하물로"],["p_cloth","옷·외출","겨울 옷은 겹쳐 입기 좋게"],["p_etc","기타 용품",""],["p_med","상비약",""]];
 const ITEMS=[
 ["passport","now",1,"여권 유효기간 확인","2027.4.28 이후 만료 · 발급 10년 이내",""],
 ["sagrada","now",0,"사그라다 파밀리아 예약","1/22~24 시간 지정, 두 사람 이름 입력","https://sagradafamilia.org/en/"],
@@ -405,7 +408,54 @@ const ITEMS=[
 ["checkin","eve",0,"온라인 체크인 · 좌석 지정","출발 24~48시간 전",""],
 ["cdg","local",1,"1/12 공항 티켓 €14 앱 구매","종이표 없음","https://www.iledefrance-mobilites.fr/en"],
 ["out21","local",0,"1/21 11:30쯤 파리 숙소 출발","CDG 15:20 출발",""],
-["refund","local",1,"1/28 택스리펀 승인","마드리드 공항, 18:20까지 도착",""]
+["refund","local",1,"1/28 택스리펀 승인","마드리드 공항, 18:20까지 도착",""],
+["pk_passport","p_doc",1,"여권","",""],
+["pk_ticket","p_doc",1,"항공권 사본","",""],
+["pk_id","p_doc",1,"신분증","",""],
+["pk_pcopy","p_doc",1,"여권 사본 · 여권용 사진","분실 시 재발급용",""],
+["pk_card","p_doc",1,"체크카드","",""],
+["pk_cash","p_doc",1,"환전 현금","",""],
+["pk_voucher","p_doc",1,"숙소 바우처 (+사본)","",""],
+["pk_mask","p_cabin",1,"가습 마스크","",""],
+["pk_battery","p_cabin",1,"보조배터리","위탁 수하물에 넣으면 안 돼요",""],
+["pk_wallet","p_cabin",1,"목걸이 지갑","",""],
+["pk_bikelock","p_cabin",1,"자전거 자물쇠","가방·캐리어 묶어 두기",""],
+["pk_tissue","p_cabin",1,"물티슈 · 비데 물티슈 · 휴지","",""],
+["pk_swab","p_cabin",1,"알콜 스왑","",""],
+["pk_glasses","p_cabin",1,"안경집 (+USB 세트)","",""],
+["pk_mist","p_cabin",1,"미스트 · 핸드크림","기내가 건조해요",""],
+["pk_gargle","p_cabin",1,"가글 · 민트 사탕","",""],
+["pk_pen","p_cabin",1,"볼펜","",""],
+["pk_camera","p_cabin",1,"카메라","",""],
+["pk_airpods","p_cabin",1,"에어팟","",""],
+["pk_rfid","p_cabin",1,"RFID 차단 카드케이스","",""],
+["pk_teeth","p_wash",1,"칫솔 · 치약","",""],
+["pk_hair","p_wash",1,"샴푸 · 린스 · 바디워시","",""],
+["pk_clean","p_wash",1,"클렌징폼 · 리무버","",""],
+["pk_skin","p_wash",1,"기초 화장품","토너 · 에센스 · 크림 · 세타필 · 알로에 크림",""],
+["pk_lotion","p_wash",1,"바디로션 · 팩","",""],
+["pk_towel","p_wash",1,"일회용 수건","",""],
+["pk_filter","p_wash",1,"샤워 필터","유럽 물은 석회가 많아요",""],
+["pk_comb","p_wash",1,"빗 · 헤어 오일","",""],
+["pk_makeup","p_cloth",1,"화장품","",""],
+["pk_under","p_cloth",1,"속옷 (팬티 · 브라 · 나시)","",""],
+["pk_socks","p_cloth",1,"양말","",""],
+["pk_pj","p_cloth",1,"잠옷","",""],
+["pk_outfit","p_cloth",1,"외출복","",""],
+["pk_eyedrop","p_cloth",1,"인공눈물","",""],
+["pk_carabiner","p_etc",1,"카라비너 · 스프링 고리","",""],
+["pk_foot","p_etc",1,"휴족시간","",""],
+["pk_lock","p_etc",1,"자물쇠","",""],
+["pk_sani","p_etc",1,"살균 소독 물티슈","",""],
+["pk_bag","p_etc",1,"검정 봉지","빨래 · 쓰레기용",""],
+["pk_probio","p_etc",1,"유산균","",""],
+["pk_adapter","p_etc",1,"어댑터 · 충전기","한국 플러그가 그대로 맞아요. 멀티탭이 더 쓸모 있어요",""],
+["pk_pad","p_etc",1,"생리대","",""],
+["pk_tylenol","p_med",1,"타이레놀","",""],
+["pk_digest","p_med",1,"소화제","",""],
+["pk_band","p_med",1,"밴드","",""],
+["pk_cold","p_med",1,"콜대원","",""],
+["pk_bug","p_med",1,"벌레 물림 약 · 연고","",""]
 ].map(a=>({id:a[0],g:a[1],e:a[2],t:a[3],d:a[4],u:a[5]}));
 const TAGS=["공통","파리","바르셀로나","마드리드","예약","예산","짐"];
 const FOLD=[["PariSpain 2027 여행 서류","1c3EQfnRD2fJql3Z65WqXFGuxXOR2M_I5",1],["항공 · 기차","1lJGBjlpD4pLxNoexvMl4y9irszT4mQFd"],["숙소","1-o7s8BO_kmESZO28NFIrkv10E_vxnex_"],["입장권 · 투어","1I0ZZOP0bB9PxbCYlS_P5pe2mpuGRZBLe"],["보험 · 여권 사본","1RlLyysWdpEj5Y2tRWUL61yusJqmFDC6V"]];
@@ -432,19 +482,20 @@ function render(){
  document.querySelectorAll(".pick").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.p===me)));
  $("#whohint").textContent=me?`${P[me]} 님으로 기록 중`:"먼저 내 이름을 골라 주세요.";
  const all=ITEMS.concat(Object.entries(custom).map(([id,c])=>({id:"c_"+id,cid:id,g:c.g,e:c.e?1:0,t:c.text,d:`${P[c.by]||"누군가"} 추가`,u:""})));
- let da=0,mj=0,ea=0,bo=0,bt=0;
+ let da=0,mj=0,ea=0,bo=0,bt=0,pda=0,pmj=0,pt=0;const pkHead="@@PK@@";
  $("#groups").innerHTML=GR.map(g=>{
-  const its=all.filter(i=>i.g===g[0]);if(!its.length)return"";
+  const its=all.filter(i=>i.g===g[0]);if(!its.length)return"";const isP=g[0].startsWith("p_");
   let gd=0,gt=0;const body=its.map(i=>{
    let pills,full;
-   if(i.e){ea++;const a=on(i.id+"~daeun"),b=on(i.id+"~minjeong");if(a)da++;if(b)mj++;full=a&&b;
+   if(i.e){const a=on(i.id+"~daeun"),b=on(i.id+"~minjeong");if(isP){pt++;if(a)pda++;if(b)pmj++}else{ea++;if(a)da++;if(b)mj++}full=a&&b;
     pills=["daeun","minjeong"].map(p=>`<button type="button" class="pill ${p}" data-k="${esc(i.id)}~${p}" aria-pressed="${on(i.id+"~"+p)}">${on(i.id+"~"+p)?"✓ ":""}${P[p]}</button>`).join("")}
    else{bt++;const c=checks[i.id+"~both"];full=on(i.id+"~both");if(full)bo++;
     pills=`<button type="button" class="pill both" data-k="${esc(i.id)}~both" aria-pressed="${full}">${full?`✓ ${esc(P[c.by]||"")} 완료`:"완료"}</button>`}
    gt++;if(full)gd++;
    const link=safe(i.u)?` · <a href="${esc(i.u)}">바로가기 ↗</a>`:i.u==="#drive"?` · <a href="#" data-go="drive">서류함 열기</a>`:i.u==="#memo"?` · <a href="#" data-go="memo">메모 열기</a>`:"";
    return `<div class="it${full?" all":""}"><div><span class="t">${esc(i.t)}</span><span class="x">${esc(i.d)}${link}</span></div><div class="tg">${pills}${i.cid?`<button type="button" class="rm" data-rmc="${esc(i.cid)}" aria-label="항목 삭제">삭제</button>`:""}</div></div>`}).join("");
-  return `<details class="grp" data-g="${g[0]}"${openG.has(g[0])?" open":""}><summary><span><h3>${g[1]}</h3><small>${g[2]}</small></span><span class="cnt">${gd}/${gt}</span></summary>${body}</details>`}).join("");
+  return (g[0]==="p_doc"?pkHead:"")+`<details class="grp" data-g="${g[0]}"${openG.has(g[0])?" open":""}><summary><span><h3>${g[1]}</h3><small>${g[2]}</small></span><span class="cnt">${gd}/${gt}</span></summary>${body}</details>`}).join("");
+ $("#groups").innerHTML=$("#groups").innerHTML.replace(pkHead,`<div class="pkh"><h3>짐 싸기</h3><span><b style="color:var(--da)">다은 ${pda}/${pt}</b> · <b style="color:var(--mj)">민정 ${pmj}/${pt}</b></span></div>`);
  const set=(k,n,t)=>{$("#p_"+k).textContent=`${n}/${t}`;$("#b_"+k).style.width=(t?n/t*100:0)+"%"};
  set("da",da,ea);set("mj",mj,ea);set("bo",bo,bt);
  $("#chips").innerHTML=["전체"].concat(TAGS).map(t=>`<button type="button" class="chip" data-f="${t}" aria-pressed="${t===filter}">${t}</button>`).join("");
