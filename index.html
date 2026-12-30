@@ -109,7 +109,7 @@ nav.tabs button[aria-current=true]{background:var(--wine);color:light-dark(#fff,
 @media(max-width:700px){.mstat{display:block}}
 #sync{flex:none;margin-left:auto;align-self:center;font-size:13px;color:var(--mute);white-space:nowrap;padding-left:12px}
 </style>
-<nav class="tabs" aria-label="메뉴"><div class="wrap"><button type="button" data-tab="plan">일정</button><button type="button" data-tab="check">체크</button><button type="button" data-tab="drive">서류</button><button type="button" data-tab="guide">가이드</button><button type="button" data-tab="memo">메모</button><button type="button" data-tab="money">정산</button><span id="sync">연결 중…</span></div></nav>
+<nav class="tabs" aria-label="메뉴"><div class="wrap"><button type="button" data-tab="plan">일정</button><button type="button" data-tab="map">지도</button><button type="button" data-tab="check">체크</button><button type="button" data-tab="drive">서류</button><button type="button" data-tab="guide">가이드</button><button type="button" data-tab="memo">메모</button><button type="button" data-tab="money">정산</button><span id="sync">연결 중…</span></div></nav>
 
 <style>
 .sched{border-top:2px solid var(--ink)}
@@ -137,6 +137,33 @@ nav.tabs button[aria-current=true]{background:var(--wine);color:light-dark(#fff,
   <div class="row"><time>1/26–1/27<small>마드리드 2일</small></time><div><h3><span class="tag mad">마드리드</span>시내 · 근교</h3><p>프라도, 왕궁, 레티로 공원을 둘러보거나 톨레도·세고비아로 당일치기를 다녀올 수 있어요. 레이나 소피아는 화요일 휴관이에요.</p></div></div>
   <div class="row"><time>1/28 목<small>21:25 출국</small></time><div><h3><span class="tag mad">마드리드</span>바라하스 출국</h3><p>마지막으로 EU를 떠나는 공항이라 프랑스·스페인 택스리펀을 모두 여기서 승인받아요. 18:20까지는 공항에 도착하세요.</p></div></div>
  </div>
+</div></section>
+
+<style>
+.maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.mp{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--bg)}
+.mp .hd{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.mp .em{font-size:32px;line-height:1}
+.mp h3{font-size:21px}
+.mp .hd small{display:block;color:var(--mute);font-size:14px;margin-top:3px}
+.mp .open{display:flex;align-items:center;justify-content:center;min-height:46px;text-decoration:none;width:100%}
+.mp .none{margin:0;color:var(--mute);font-size:15px}
+.mp details{border-top:1px solid var(--line);margin-top:14px;padding-top:4px}
+.mp details+details{margin-top:4px}
+.mp summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:15px;color:var(--mute)}
+.mp summary::before{content:"+";width:1.2em;flex:none}
+.mp details[open]>summary::before{content:"−"}
+.mp h4{font-size:14px;font-weight:500;margin:8px 0 4px;color:var(--mute)}
+.mp .pl{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:8px}
+.mp .pl a{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14.5px;text-decoration:none;line-height:1.5}
+.mpf{display:flex;gap:8px;padding-bottom:4px}
+.mpf input{flex:1;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px}
+@media(max-width:760px){.maps{grid-template-columns:1fr}}
+</style>
+<section class="band pane" data-tab="map" id="map"><div class="wrap">
+ <h2>구글맵 지도</h2>
+ <p class="sub">유형별 목록 5개예요. 처음 한 번씩 열어서 저장해 두면 내 구글맵에 이모지로 보이고, 둘 다 장소를 추가하거나 지울 수 있어요.</p>
+ <div class="maps" id="maps"></div>
 </div></section>
 
 <style>
@@ -502,6 +529,14 @@ $("#folders").innerHTML=FOLD.map(f=>`<a class="fd${f[2]?" main":""}" href="https
 $("#addg").innerHTML=GR.map(g=>`<option value="${g[0]}">${g[1]}</option>`).join("");
 $("#memog").innerHTML=TAGS.map(t=>`<option>${t}</option>`).join("");
 
+const MAPS=[["map_see","🏛️","명소·산책",[["파리·근교",["에펠탑","샹젤리제 거리|Avenue des Champs-Élysées, Paris","개선문|Arc de Triomphe, Paris","뤽상부르 공원","오르세 미술관","루브르 박물관","오랑주리 미술관","오페라 가르니에","몽마르트르 박물관","사크레쾨르 대성당","프티 팔레","BnF 리슐리외|BnF Richelieu, Paris","트로카데로 정원|Jardins du Trocadéro, Paris","보주 광장|Place des Vosges, Paris","바토 파리지앵|Bateaux Parisiens, Port de la Bourdonnais, Paris","L'Howea (꽃집)|L'Howea, Avenue Rapp, Paris","베르사유 궁전","디즈니랜드 파리","몽생미셸 수도원"]],["바르셀로나",["사그라다 파밀리아","카사 바트요","카사 밀라","구엘 공원","바르셀로나 대성당","몬주익 마법의 분수","개선문|Arc de Triomf, Barcelona","바르셀로네타 해변"]],["마드리드",["프라도 미술관","레티로 공원","마드리드 왕궁","마요르 광장|Plaza Mayor, Madrid"]]]],["map_food","🍝","식당·바",[["파리",["Pizzeria Popolare|Pizzeria Popolare, 111 Rue Réaumur, Paris","Chez Janou|Chez Janou, 2 Rue Roger Verlomme, Paris","Caveau de la Huchette|Le Caveau de la Huchette, Paris","Café du Commerce|Le Café du Commerce, Paris","Pink Mamma|Pink Mamma, Paris","Petit Bouillon Pharamond|Petit Bouillon Pharamond, Paris","La Maison Rose|La Maison Rose, Paris","La Taverne de Montmartre|La Taverne de Montmartre, Paris"]],["바르셀로나",["Vinitus|Vinitus, Barcelona","Cerveceria Catalana|Cerveceria Catalana, Barcelona","Da Nanni|Da Nanni Pizzeria, Barcelona","La Pepita|La Pepita, Barcelona","Pecorilo|Pecorilo Pasta fresca, Barcelona"]]]],["map_dessert","🥐","디저트·빵",[["파리",["Stohrer|Stohrer, 51 Rue Montorgueil, Paris","Utopie|Boulangerie Utopie, Paris","La Maison d'Isabelle|La Maison d'Isabelle, Paris","Cédric Grolet|Cédric Grolet Opéra, Paris","Angelina|Angelina, 226 Rue de Rivoli, Paris"]],["바르셀로나",["추레리아 마누엘 산 로만|Xurreria Manuel San Román, Barcelona"]]]],["map_shop","🛍️","쇼핑·시장",[["파리·근교",["갤러리 라파예트|Galeries Lafayette Haussmann, Paris","라발레 빌리지|La Vallée Village, Serris","라 그랑드 에피스리|La Grande Épicerie de Paris, 38 Rue de Sèvres","랑콤 샹젤리제|Lancôme, 52 Avenue des Champs-Élysées, Paris","바스티유 시장|Marché Bastille, Paris"]],["바르셀로나",["라 보케리아|Mercat de la Boqueria, Barcelona"]]]],["map_stay","🏨","숙소",[["파리",["Aparthotel Adagio Paris Centre Tour Eiffel"]]]]];
+$("#maps").innerHTML=MAPS.map(([id,em,nm,cs])=>`<article class="mp" data-map="${id}"><div class="hd"><span class="em" aria-hidden="true">${em}</span><div><h3>${nm}</h3><small>${cs.map(c=>c[0]+" "+c[1].length).join(" · ")}</small></div></div><a class="btn open" target="_blank" rel="noopener noreferrer" hidden>구글맵에서 열기</a><p class="none">아직 링크가 없어요. 아래에 붙여 넣어 주세요.</p><details><summary>처음 담아 둔 장소 보기</summary>${cs.map(c=>`<h4>${c[0]}</h4><div class="pl">${c[1].map(x=>{const[a,q]=x.split("|");return `<a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q||a)}">${esc(a)}</a>`}).join("")}</div>`).join("")}</details><details class="ch"><summary>링크 바꾸기</summary><form class="mpf"><input type="url" required placeholder="https://maps.app.goo.gl/…" aria-label="${nm} 구글맵 링크"><button class="btn">저장</button></form></details></article>`).join("");
+const mapLink=u=>/^https:\/\/(maps\.app\.goo\.gl|(www\.)?google\.com\/maps)\//.test(u||"")?u:"";
+function renderMaps(){document.querySelectorAll(".mp").forEach(c=>{const u=mapLink((memos[c.dataset.map]||{}).link),a=c.querySelector(".open");a.style.display=u?"":"none";a.hidden=!u;if(u)a.href=u;else a.removeAttribute("href");c.querySelector(".none").hidden=!!u})}
+$("#maps").addEventListener("submit",e=>{e.preventDefault();const i=e.target.querySelector("input"),id=e.target.closest(".mp").dataset.map,u=mapLink(i.value.trim());i.setCustomValidity(u?"":"구글맵 링크만 넣을 수 있어요");if(!u){i.reportValidity();return}if(!need())return;
+ put("memos",id,{kind:"map",text:"구글맵 목록: "+MAPS.find(m=>m[0]===id)[2],tag:"공통",link:u,by:me,at:Date.now()});i.value="";e.target.closest("details").open=false});
+$("#maps").addEventListener("input",e=>e.target.setCustomValidity&&e.target.setCustomValidity(""));
+
 const when=ms=>{const d=new Date(ms);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`};
 const on=k=>!!(checks[k]&&checks[k].done);
 
@@ -530,10 +565,10 @@ function render(){
  const set=(k,n,t)=>{$("#p_"+k).textContent=`${n}/${t}`;$("#b_"+k).style.width=(t?n/t*100:0)+"%"};
  set("da",da,ea);set("mj",mj,ea);set("bo",bo,bt);
  $("#chips").innerHTML=["전체"].concat(TAGS).map(t=>`<button type="button" class="chip" data-f="${t}" aria-pressed="${t===filter}">${t}</button>`).join("");
- const list=Object.entries(memos).filter(([k,m])=>m.kind!=="exp"&&(filter==="전체"||m.tag===filter)).sort((a,b)=>b[1].at-a[1].at);
+ const list=Object.entries(memos).filter(([k,m])=>m.kind!=="exp"&&m.kind!=="map"&&(filter==="전체"||m.tag===filter)).sort((a,b)=>b[1].at-a[1].at);
  $("#mlist").innerHTML=list.length?list.map(([k,m])=>{const u=safe(m.link);const cls=m.tag==="바르셀로나"?" bcn":m.tag==="마드리드"?" mad":m.tag==="파리"?"":" gen";
   return `<div class="memo ${P[m.by]?esc(m.by):""}"><span class="tag${cls}">${esc(m.tag)}</span><p>${esc(m.text)}</p>${u?`<a class="lk" href="${esc(u)}">${/drive\.google|docs\.google/.test(u)?"드라이브에서 열기 ↗":"링크 열기 ↗"}</a>`:""}<div class="m"><span>${esc(P[m.by]||"누군가")} · ${when(m.at)}${m.ed?" · 수정됨":""}</span><button type="button" class="rm" data-ed="${esc(k)}">수정</button><button type="button" class="rm" data-rmm="${esc(k)}">삭제</button></div></div>`}).join(""):`<p class="empty">아직 메모가 없어요. 첫 메모를 남겨 보세요.</p>`;
- renderMoney();
+ renderMoney();renderMaps();
 }
 const CUR={EUR:["€",2],KRW:["₩",0]};
 const fmt=(v,c)=>CUR[c][0]+Number(v).toLocaleString("ko-KR",{minimumFractionDigits:0,maximumFractionDigits:CUR[c][1]});
